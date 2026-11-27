@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { books } from '../../data/books.mjs';
+import { getLibrary, sectionPath } from '../../lib/library';
+export async function getStaticPaths(){const all=await getLibrary();return books.map(book=>({params:{id:book.id},props:{book,entries:all.filter(e=>e.data.book===book.id)}}));}
+const {book,entries}=Astro.props;
+const chapters=[...new Set(entries.map(e=>e.data.chapter))];
+---
+<BaseLayout title={`${book.subtitle} | Innosocia`}><div class="wrapper workshop library"><p class="breadcrumb"><a href="/fagbibliotek/">Fagbibliotek</a> / {book.title}</p><section class="workshop-hero compact"><p class="task-label">{book.title}</p><h1>{book.subtitle}</h1><p class="intro">{entries.length ? 'Læs de udgivne afsnit direkte på hjemmesiden. Indholdet udvides løbende.' : 'Værket er under udarbejdelse. Der er endnu ingen udgivne afsnit.'}</p></section>{chapters.map(chapter=><section class="workshop-section"><h2>{chapter}</h2><ol class="library-links">{entries.filter(e=>e.data.chapter===chapter).map(e=><li><a href={sectionPath(e)}>{e.data.title}</a><p>{e.data.summary}</p><p class="quiet">{e.data.version} · {e.data.updated}</p></li>)}</ol></section>)}</div></BaseLayout>

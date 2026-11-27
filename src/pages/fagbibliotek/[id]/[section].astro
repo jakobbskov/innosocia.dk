@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { render } from 'astro:content';
+import { books, themeName } from '../../../data/books.mjs';
+import { getLibrary, sectionPath } from '../../../lib/library';
+export async function getStaticPaths(){const all=await getLibrary();return all.map(entry=>({params:{id:entry.data.book,section:entry.data.slug},props:{entry,all}}));}
+const {entry,all}=Astro.props;const d=entry.data;const book=books.find(b=>b.id===d.book)!;
+const siblings=all.filter(e=>e.data.book===d.book);const pos=siblings.findIndex(e=>e.id===entry.id);const prev=siblings[pos-1];const next=siblings[pos+1];
+const related=all.filter(e=>e.id!==entry.id && (d.related.includes(`${e.data.book}/${e.data.slug}`)||e.data.themes.some(t=>d.themes.includes(t)))).slice(0,6);
+const {Content,headings}=await render(entry);
+---
+<BaseLayout title={`${d.title} | Innosocia`} description={d.summary}><div class="wrapper workshop library"><p class="breadcrumb"><a href="/fagbibliotek/">Fagbibliotek</a> / <a href={`/fagbibliotek/${book.id}/`}>{book.title}</a> / {d.chapter}</p><section class="workshop-hero compact"><p class="task-label">{book.subtitle}</p><h1>{d.title}</h1><p class="intro">{d.summary}</p><p class="quiet">{d.author} · Version {d.version} · Opdateret <time datetime={d.updated}>{d.updated}</time> · Licens: {d.license}</p></section><div class="library-reading">{headings.filter(h=>h.depth===2||h.depth===3).length>0&&<nav aria-label="Afsnittets indhold" class="library-toc"><h2>På denne side</h2><ul>{headings.filter(h=>h.depth===2||h.depth===3).map(h=><li class={h.depth===3?'subheading':''}><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></nav>}<article class="library-article"><Content /></article></div><section class="workshop-section"><h2>Læs videre</h2><ul class="library-themes">{d.themes.map(t=><li><a href={`/fagbibliotek/tema/${t}/`}>{themeName(t)}</a></li>)}</ul>{d.tools.includes('system-navigator')&&<p><a class="action" href="/vaerktoejer/system-navigator/">Anvend System Navigator</a></p>}{related.length>0&&<ul class="library-links">{related.map(e=><li><a href={sectionPath(e)}>{e.data.title}</a></li>)}</ul>}<nav class="library-pager" aria-label="Afsnitsnavigation">{prev&&<a href={sectionPath(prev)}>← {prev.data.title}</a>}{next&&<a href={sectionPath(next)}>{next.data.title} →</a>}</nav></section></div></BaseLayout>

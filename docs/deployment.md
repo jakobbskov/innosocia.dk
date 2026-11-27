@@ -49,7 +49,7 @@ From the repository root:
 
 Expected:
 
-- Node.js is `>=22.12.0`
+- Node.js is `>=22.23.4`
 - `npm audit` reports 0 vulnerabilities
 - Astro build completes successfully
 - `dist/index.html`, `dist/robots.txt` and `dist/sitemap-index.xml` exist
@@ -103,8 +103,8 @@ After deploy:
 
     curl -I https://innosocia.dk/
     curl -I https://www.innosocia.dk/
-    curl -I https://innosocia.dk/apps/
-    curl -I https://innosocia.dk/status/
+    curl -I https://innosocia.dk/vaerktoejer/
+    curl -I https://innosocia.dk/fagbibliotek/
     curl -I https://innosocia.dk/sitemap-index.xml
 
 Expected:

@@ -1,0 +1,32 @@
+<section id="navigator-workspace" aria-labelledby="work-title">
+ <div class="toolbar" aria-label="Arbejdsformer"><a class="action" href="#work-title">Arbejd</a><a class="action" href="#learn">Lær</a><a class="action" href="#train">Træn</a></div>
+ <noscript><p class="notice">Arbejdsfladen kræver JavaScript. Det faglige grundlag kan stadig læses.</p></noscript>
+ <div id="nav-active" hidden>
+ <h2 id="work-title" tabindex="-1">Din arbejdsflade</h2>
+ <p class="quiet">Arbejdet gemmes ikke automatisk. Eksportér før du forlader siden.</p>
+ <form id="nav-form" autocomplete="off">
+  <fieldset><legend>1. Retning og situation</legend><div class="fields">
+   <div class="field-wide"><label for="goal">Hvad vil du opnå?</label><textarea id="goal" maxlength="2000"></textarea></div>
+   <div class="field-wide"><label for="voice">Den berørtes ønsker, rettigheder og deltagelse</label><textarea id="voice" maxlength="2000"></textarea></div>
+   <div class="field-wide"><label for="barrier">Hvad blokerer for handling, og hvad bygger vurderingen på?</label><textarea id="barrier" maxlength="2000"></textarea></div>
+   <div><label for="urgency">Tidskritikalitet</label><select id="urgency"><option>uafklaret</option><option>normal</option><option>tidskritisk</option><option>akut</option></select></div>
+  </div></fieldset>
+  <fieldset><legend>2. Aktører og indflydelse</legend><p>Skeln formelt mandat fra faktisk indflydelse. Notér grundlaget for dine antagelser.</p><div id="actor-list"></div><section aria-labelledby="map-title"><h3 id="map-title">Overblik over indflydelse og position</h3><p class="quiet">Placeringerne afspejler dine egne vurderinger, ikke beregnet eller dokumenteret magt.</p><div class="actor-map" id="actor-map"></div></section><button type="button" id="add-actor">Tilføj aktør</button></fieldset>
+  <fieldset><legend>3. Handlemuligheder</legend><p>Afvej alternativer. Vurder også konsekvensen af at vente.</p><div id="option-list"></div><button type="button" id="add-option">Tilføj handlemulighed</button></fieldset>
+  <fieldset><legend>4. Handlingsplan</legend><div class="fields">
+   <div class="field-wide"><label for="decision">Valgt handling og begrundelse</label><textarea id="decision" maxlength="2000"></textarea></div>
+   <div><label for="owner">Ansvarlig rolle</label><input id="owner" maxlength="2000" /></div>
+   <div><label for="deadline">Frist</label><input id="deadline" maxlength="2000" /></div>
+   <div class="field-wide"><label for="trigger">Hvornår er eskalering eller revurdering nødvendig?</label><textarea id="trigger" maxlength="2000"></textarea></div>
+   <div class="field-wide"><label for="review">Hvordan følger du op på virkningen?</label><textarea id="review" maxlength="2000"></textarea></div>
+  </div></fieldset>
+  <button type="button" class="primary-action" id="reflect">Undersøg min plan</button>
+  <section id="feedback" class="feedback" hidden aria-labelledby="feedback-title"><h3 id="feedback-title" tabindex="-1">Refleksionspunkter</h3><p>Strukturel feedback, ikke en faglig bedømmelse. Ingen score.</p><ul id="feedback-list"></ul></section>
+  <div class="toolbar"><button type="button" id="export-json">Eksportér JSON</button><button type="button" id="export-md">Eksportér arbejdsnotat</button><button type="button" id="reset-work">Ryd arbejdet</button></div>
+  <label for="import-file">Importér tidligere JSON-fil</label><input id="import-file" type="file" accept=".json,application/json" />
+  <p id="nav-message" role="status" aria-live="polite"></p>
+ </form></div>
+ <section class="workshop-section prose" id="learn"><h2>Lær</h2><p>Aktøranalyse adskiller interesser, indflydelse, mandat og den berørtes perspektiv. Det gør det muligt at undersøge, om en barriere skyldes uklar kompetence, modstridende interesser, ressourcer eller manglende koordinering.</p><p>Frontlinjemedarbejderens skøn og organisatoriske rammer kan både åbne og begrænse handlemuligheder. Dokumentér antagelser, afvej alternativer, og vurder, hvornår en formel eskalering er proportional og nødvendig. Det er et refleksionsredskab, ikke en juridisk beslutningsmodel.</p><p><a href="#kilder">Se faglige kilder</a></p></section>
+ <section class="workshop-section prose" id="train"><h2>Træn</h2><h3>Fiktiv case: En boligovergang går i stå</h3><p>To enheder afventer hinandens afklaring af støtteansvar. Et tidsbegrænset boligtilbud er i spil. Personen ønsker egen bolig, men støttens indhold er endnu ikke afklaret. Undersøg, hvem der kan handle, hvordan borgeren inddrages, og hvornår du skal løfte problemet videre.</p><p>Der er ikke ét facit. Undersøg konsekvensen af forskellige valg og begrund din plan. Casen er en statisk øvelse, ikke en dynamisk simulation.</p><button type="button" id="load-example" disabled>Indlæs fiktiv case</button></section>
+</section>
+<script is:inline type="module" src="/modules/system-navigator/controller.mjs"></script>

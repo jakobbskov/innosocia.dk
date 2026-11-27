@@ -1,10 +1,1 @@
-{
-  "site": "innosocia.dk",
-  "generated_by": "fallback",
-  "checked_at": null,
-  "branch": null,
-  "commit": null,
-  "ok": false,
-  "routes": [],
-  "note": "Status is updated automatically by scripts/deploy.sh after successful live validation."
-}
+{"site":"innosocia.dk","ok":null,"note":"Deployment status is generated after live validation."}

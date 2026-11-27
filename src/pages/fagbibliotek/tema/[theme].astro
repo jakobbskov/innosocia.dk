@@ -1,0 +1,8 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { books } from '../../../data/books.mjs';
+import { getLibrary, getThemes, sectionPath } from '../../../lib/library';
+export async function getStaticPaths(){return getThemes(await getLibrary()).map(theme=>({params:{theme:theme.id},props:{theme}}));}
+const {theme}=Astro.props;
+---
+<BaseLayout title={`${theme.title} | Innosocia`}><div class="wrapper workshop library"><p class="breadcrumb"><a href="/fagbibliotek/">Fagbibliotek</a> / Tema</p><section class="workshop-hero compact"><p class="task-label">På tværs af værkerne</p><h1>{theme.title}</h1></section><ul class="library-links">{theme.entries.map(e=><li><p class="quiet">{books.find(b=>b.id===e.data.book)?.title}</p><h2><a href={sectionPath(e)}>{e.data.title}</a></h2><p>{e.data.summary}</p></li>)}</ul></div></BaseLayout>

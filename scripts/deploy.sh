@@ -6,6 +6,8 @@ REMOTE_WEBROOT="/var/www/innosocia.dk"
 
 REQUIRED_FILES=(
   "dist/index.html"
+  "dist/vaerktoejer/system-navigator/index.html"
+  "dist/fagbibliotek/index.html"
   "dist/robots.txt"
   "dist/sitemap-index.xml"
   "dist/status.json"
@@ -14,8 +16,9 @@ REQUIRED_FILES=(
 LIVE_URLS=(
   "https://innosocia.dk/"
   "https://www.innosocia.dk/"
-  "https://innosocia.dk/apps/"
-  "https://innosocia.dk/status/"
+  "https://innosocia.dk/vaerktoejer/"
+  "https://innosocia.dk/vaerktoejer/system-navigator/"
+  "https://innosocia.dk/fagbibliotek/"
   "https://innosocia.dk/sitemap-index.xml"
   "https://innosocia.dk/status.json"
 )

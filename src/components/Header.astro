@@ -1,16 +1,12 @@
-<header class="site-header">
+---
+const links = [['/', 'Forside'], ['/vaerktoejer/', 'Værktøjer'], ['/fagbibliotek/', 'Fagbibliotek'], ['/om/', 'Om Innosocia']];
+const path = Astro.url.pathname;
+---
+<header class="site-header v2-header">
   <div class="wrapper site-header__inner">
-    <a class="site-logo" href="/">Innosocia</a>
-
+    <a class="site-logo" href="/" aria-label="Innosocia, forside">innosocia<span>.</span></a>
     <nav class="site-nav" aria-label="Primær navigation">
-      <a href="/apps/">Apps</a>
-      <a href="/ideer/">Idéer</a>
-      <a href="/projekter/">Projekter</a>
-      <a href="/principper/">Principper</a>
-      <a href="/status/">Status</a>
-      <a href="/samarbejde/">Samarbejde</a>
-      <a href="/om/">Om</a>
-      <a href="/kontakt/">Kontakt</a>
+      {links.map(([href,label]) => <a href={href} aria-current={path === href ? 'page' : href !== '/' && path.startsWith(href) ? 'true' : undefined}>{label}</a>)}
     </nav>
   </div>
 </header>

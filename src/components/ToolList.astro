@@ -1,0 +1,4 @@
+---
+import {availableModules} from '../modules/registry';
+---
+{availableModules.length ? <ul class="tool-list">{availableModules.map(m => <li><div><p class="task-label">{m.task}</p><h3><a href={m.href}>{m.title}</a></h3><p>{m.description}</p><small>{m.status === 'beta' ? 'Beta' : 'Stabil'} · {m.version}</small></div><a class="action" href={m.href} aria-label={`Åbn ${m.title}`}>Åbn værktøj <span aria-hidden="true">↗</span></a></li>)}</ul> : <p>Der er endnu ingen frigivne værktøjer.</p>}

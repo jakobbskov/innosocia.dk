@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {availableModules} from '../../modules/registry';
+export function getStaticPaths() { return availableModules.map(module => ({params:{id:module.id},props:{module}})); }
+const {module} = Astro.props;
+const Component = module.Component;
+---
+<BaseLayout title={`${module.title} | Innosocia`} description={module.description}>
+  <div class="wrapper workshop"><p class="breadcrumb"><a href="/vaerktoejer/">Værktøjer</a> / {module.title}</p><h1 class="tool-heading">{module.title}</h1><p class="intro">{module.description}</p><p class="quiet">{module.status === 'beta' ? 'Beta' : 'Stabil'} · version {module.version}</p><aside class="notice" aria-label="Databehandling">{module.data} Værktøjet er ikke valideret til kommunale borgeroplysninger.</aside><Component /><section class="workshop-section" id="kilder"><h2>Fagligt grundlag</h2><ul>{module.sources.map(s => <li><a href={s.url}>{s.title}</a></li>)}</ul><p><a href="/fagbibliotek/">Fagbiblioteket</a> · <a href="/privacy/">Databehandling</a></p></section></div>
+</BaseLayout>

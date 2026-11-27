@@ -2,7 +2,7 @@
 
 Static Astro site for Innosocia.
 
-Innosocia.dk is the public frontdoor for Innosocia's work with digital sovereignty, local-first tools, calm technology and the Sovereign app ecosystem.
+Innosocia.dk is an open platform for social-work tools and web-based professional publications. See docs/fagbibliotek.md.
 
 ## Status
 
@@ -14,7 +14,7 @@ Innosocia.dk is the public frontdoor for Innosocia's work with digital sovereign
 
 ## Requirements
 
-- Node.js >= 22.12.0
+- Node.js >= 22.23.4
 - npm
 
 The expected Node version is defined in .nvmrc and package.json.

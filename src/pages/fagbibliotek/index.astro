@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { books } from '../../data/books.mjs';
+import { getLibrary, getThemes, sectionPath } from '../../lib/library';
+const entries = await getLibrary();
+const themes = getThemes(entries);
+const latest = [...entries].sort((a,b)=>(b.data.updated??'').localeCompare(a.data.updated??'')).slice(0,5);
+---
+<BaseLayout title="Fagbibliotek | Innosocia"><div class="wrapper workshop library">
+<section class="workshop-hero compact"><p class="task-label">Det faglige fundament</p><h1>Fagbibliotek</h1><p class="intro">Vidensbaseret socialt arbejde. Læs efter værk, tema eller den opgave, du står med. Faglige afsnit udgives og opdateres løbende.</p></section>
+{entries.length > 0 ? <section class="workshop-section" aria-labelledby="search-heading"><h2 id="search-heading">Find faglig viden</h2><div id="library-search" hidden><label for="library-query">Søg i udgivne afsnit</label><input id="library-query" type="search" placeholder="Fx faglig dømmekraft" autocomplete="off"/><p id="library-search-status" role="status"></p><ul id="library-results" class="library-links"></ul></div><noscript><p>Brug værk- og temaindgangen nedenfor.</p></noscript></section> : <p class="notice">Biblioteket er under opbygning. Faglige afsnit bliver tilgængelige her, når de er klar til udgivelse.</p>}
+{themes.length > 0 && <section class="workshop-section"><h2>Læs efter tema</h2><ul class="library-themes">{themes.map(t=><li><a href={`/fagbibliotek/tema/${t.id}/`}>{t.title}</a> <span class="quiet">({t.entries.length})</span></li>)}</ul></section>}
+<section class="workshop-section"><h2>Læs efter værk</h2><ul class="tool-list">{books.map(b=>{const count=entries.filter(e=>e.data.book===b.id).length;return <li><div><p class="task-label">{b.title}</p><h3><a href={`/fagbibliotek/${b.id}/`}>{b.subtitle}</a></h3><p class="quiet">{count ? `${count} udgivne afsnit` : 'Under udarbejdelse'}</p></div><a class="action" href={`/fagbibliotek/${b.id}/`}>Se indhold</a></li>})}</ul></section>
+{latest.length > 0 && <section class="workshop-section"><h2>Senest opdateret</h2><ul class="library-links">{latest.map(e=><li><a href={sectionPath(e)}>{e.data.title}</a><p class="quiet">{e.data.updated} · {e.data.version}</p></li>)}</ul></section>}
+</div></BaseLayout>
+<script>
+const root=document.getElementById('library-search');
+const input=document.getElementById('library-query') as HTMLInputElement|null;
+const results=document.getElementById('library-results');const status=document.getElementById('library-search-status');
+if(root&&input&&results&&status){
+ root.hidden=false;
+ let index: Promise<{title:string;summary:string;url:string;text:string}[]>|undefined;
+ let sequence=0;
+ input.addEventListener('input',async()=>{
+   const current=++sequence;const query=input.value.trim().toLocaleLowerCase('da');results.replaceChildren();
+   if(!query){status.textContent='';return;}
+   status.textContent='Søger…';
+   try{
+     index??=fetch('/fagbibliotek/soeg.json').then(r=>{if(!r.ok)throw Error('Søgning ikke tilgængelig');return r.json();});
+     const data=await index;if(current!==sequence)return;
+     const words=query.split(/\s+/);const hits=data.filter(e=>words.every(w=>e.text.includes(w)));
+     status.textContent=`${hits.length} afsnit fundet${hits.length>50?' (viser de første 50)':''}.`;
+     for(const hit of hits.slice(0,50)){const li=document.createElement('li');const a=document.createElement('a');a.href=hit.url;a.textContent=hit.title;const p=document.createElement('p');p.textContent=hit.summary;li.append(a,p);results.append(li);}
+   }catch{index=undefined;if(current===sequence)status.textContent='Søgning kunne ikke indlæses. Brug værk- eller temaindgangen.';}
+ });
+}
+</script>
