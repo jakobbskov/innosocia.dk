@@ -10,7 +10,7 @@ assert "Under udvikling" in html
 assert "<script" not in html.lower(), "Unexpected JavaScript"
 for p in dist.rglob("*"):
     if p.is_file():
-        assert p.relative_to(dist).as_posix() in ("index.html", "robots.txt", "favicon.svg", "sitemap-index.xml") or (p.parent == dist and p.name.startswith("sitemap-") and p.suffix == ".xml"), f"Unexpected published file: {p}"
+        assert p.relative_to(dist).as_posix() in ("index.html", "robots.txt", "favicon.svg", "sitemap-index.xml") or (p.parent == dist and p.name.startswith("sitemap-") and p.suffix == ".xml") or (p.parent == dist / "_astro" and p.suffix == ".css"), f"Unexpected published file: {p}"
 ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 urls = []
 for p in dist.glob("sitemap-*.xml"):
