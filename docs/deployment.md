@@ -1,5 +1,15 @@
 # Deployment contract – innosocia.dk
 
+## Active landing and Lab release
+
+Use `bash scripts/deploy-landing.sh` from clean main matching origin/main.
+The legacy deploy.sh and its full-site URL list below do not describe the active landing build.
+The current static output includes /lab/ in landing/public. It runs in practice mode with no response submission.
+The release checks validate the generated files, backup, dry run and live Lab assets.
+Check that /lab/ serves its own index, not the root fallback. Use docs/lab.md for separate API configuration.
+The css-what override pins 8.1.0 until the SVG tooling supports a patched version directly.
+Retest SVG optimization, audit and build when removing this override.
+
 ## Purpose
 
 This document defines how `innosocia.dk` is built, deployed and validated.

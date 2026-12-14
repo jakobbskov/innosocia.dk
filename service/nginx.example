@@ -1,0 +1,14 @@
+# I http-konteksten. Tilpas grænsen til delte arbejdspladsnetværk.
+limit_req_zone $binary_remote_addr zone=lab_pilot:10m rate=20r/m;
+# I TLS-serverblokken. Erstat lab-api med den interne tjenestes adresse.
+location = /api/lab/v1 {
+    limit_req zone=lab_pilot burst=12 nodelay;
+    client_max_body_size 32k;
+    access_log off;
+    proxy_pass http://lab-api:8765;
+    proxy_set_header Host $host;
+    proxy_set_header Origin $http_origin;
+    proxy_set_header Cookie "";
+    proxy_set_header Authorization "";
+    proxy_cache off;
+}
