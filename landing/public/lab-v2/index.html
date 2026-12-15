@@ -62,39 +62,42 @@ if(active.length>1)b+='SAMMENHÆNGE PÅ TVÆRS: Flere temaer er markeret. Afklar
 return b;
 }
 function sections(){
-const out=[],active=[],uncovered=[];
-out.push({title:'01 · Henvendelse og borgerens perspektiv',body:'Henvendelsens formål: '+(state.goal.trim()||'Ikke beskrevet')+'\n\nFormålet med screeningen er at afgrænse den videre oplysning af sagen. Den fastslår ikke årsager, støttebehov eller retligt grundlag.'});
-domains.forEach((d,i)=>{
-const x=state.domains[i],marked=x.status===1||x.status===2;
-let b='Placering: '+d[1]+'\nOmrådet omfatter: '+d[2]+'\nForeløbig status: '+statuses[x.status]+'\nOplysningskilde: '+(x.source.trim()||'Ikke angivet')+'\nKonkrete oplysninger: '+(x.detail.trim()||'Ikke beskrevet');
-if(marked){
-active.push(i);
-b+='\n\nHVAD BØR BELYSES?\n'+d[3]+'\n\nHVORFOR?\nEn foreløbig udfordring kan have flere forklaringer. Det er nødvendigt at afklare aktivitet, omgivelser og eventuel støtte, før der drages en faglig konklusion.';
-b+='\n\nMULIGE RESSOURCER\n'+d[6]+'\n\nBORGERENS PERSPEKTIV\n'+d[4]+'\n\nKONKRET SPØRGSMÅL TIL SAMTALEN\n'+d[5];
-if(x.mechanisms.length){
-b+='\n\nMULIGE FORKLARINGER OG HVORDAN DE KAN UNDERSØGES';
-x.mechanisms.forEach(j=>{const t=theory[j];b+='\n\n• '+t[0]+' ('+t[1]+')\n'+t[2]+'\nSpørgsmål: '+t[3]});
-}else b+='\n\nDer er endnu ikke udvalgt forklaringshypoteser. Begynd med en konkret beskrivelse af situationen og borgerens eget perspektiv.';
-b+='\n\nSITUATIONSTILPASSET UNDERSØGELSE\n'+tailoredInquiry(i);
-}else if(x.status===0){uncovered.push(i);b+='\n\nIkke belyst er ikke det samme som fravær af vanskeligheder. Afklar, om området er relevant for henvendelsen.'}
-else if(x.status===3)b+='\n\nRESSOURCE: Afklar hvordan den fungerer i praksis, hvad der understøtter den, og om borgeren ønsker at bruge den i det videre forløb.';
-else b+='\n\nForeløbigt fravalgt. Genovervej relevans, hvis nye oplysninger peger på dette område.';
-out.push({title:String(i+2).padStart(2,'0')+' · '+d[0],body:b});
+const out=[],active=[],uncovered=[],resources=[];
+const statusLabel=i=>statuses[state.domains[i].status];
+out.push({title:'01 · Formål og foreløbigt overblik',body:'Henvendelse: '+(state.goal.trim()||'Ikke beskrevet')+'\n\nDette er en undersøgelsesplan på baggrund af brugerens indtastninger, ikke en konstatering af borgerens situation.'});
+domains.forEach((d,i)=>{const x=state.domains[i];if(x.status===1||x.status===2)active.push(i);if(x.status===0)uncovered.push(i);if(x.status===3)resources.push(i)});
+let overview='Foreløbigt markerede udfordringer: '+(active.length?active.map(i=>domains[i][0]).join(', '):'Ingen')+'\nRessourceområder: '+(resources.length?resources.map(i=>domains[i][0]).join(', '):'Ingen markeret')+'\nIkke belyst: '+(uncovered.length?uncovered.map(i=>domains[i][0]).join(', '):'Ingen')+'\n\n';
+overview+='Første faglige kontrol: Hvad er borgerens eget mål? Hvad er faktisk oplyst? Hvad er rådgiverens fortolkning? Hvilke andre forklaringer er mulige?';
+out.push({title:'02 · Overblik over vidensgrundlaget',body:overview});
+if(active.length){
+active.forEach((i,n)=>{
+const d=domains[i],x=state.domains[i],a=domainAnalyses[i];
+let b='STATUS: '+statusLabel(i)+'\nKILDE: '+(x.source.trim()||'Ikke angivet')+'\nOPLYSNING: '+(x.detail.trim()||'Ingen konkret hændelse beskrevet')+'\n\n';
+b+='UNDERSØG FØRST\n'+d[3]+'\nBed om '+a.event+'.\n\n';
+b+='HVORFOR NETOP DETTE?\n'+a.contrast+'\n'+a.system+'\n\n';
+b+='BORGERENS PERSPEKTIV\n'+d[4]+'\n\nRESSOURCER OG OMGIVELSER\n'+a.resource+'\nUndersøg, om ressourcen er tilgængelig og ønsket.\n\n';
+b+='VALGTE FORKLARINGSSPOR\n';
+if(x.mechanisms.length)x.mechanisms.forEach(j=>{const t=theory[j];if(t)b+='• '+t[0]+': '+t[2]+'\n  Afklar med: '+t[3]+'\n'});
+else b+='Ingen hypoteser valgt. Start med en konkret beskrivelse og borgerens perspektiv.\n';
+b+='\nFAGLIG MODPRØVE\nHvilken ny oplysning kunne ændre den foreløbige forklaring?\n\nNÆSTE HANDLING\nAftal hvilken hændelse eller oplysning der skal belyses, og hvem der følger op.';
+out.push({title:String(n+3).padStart(2,'0')+' · '+d[0]+' | Undersøgelse',body:b});
 });
-let plan='Prioriteringen er et forslag til videre sagsoplysning, ikke en automatisk risikovurdering.\n\n';
-if(active.includes(7))plan+='OPMÆRKSOMHED: Afklar straks, om der foreligger en konkret akut sikkerhedsbekymring. Dette værktøj kan ikke vurdere fare eller erstatte lokale procedurer.\n\n';
-if(active.length)active.forEach((i,n)=>{const d=domains[i];plan+=(n+1)+'. '+d[0]+'\nHvad: '+d[3]+'\nHvorfor: For at afklare aktivitetens faktiske udførelse, mulige barrierer og støttebidrag.\nMulige ressourcer: '+d[6]+'\nSamtalespørgsmål: '+d[5]+'\nLeverance: Dokumentér borgerens svar, kildegrundlag, alternative forklaringer og behov for yderligere oplysning.\n\n'});
-else plan+='Ingen områder er markeret som udfordring. Det er ikke i sig selv dokumentation for fravær af behov.\n\n';
-if(uncovered.length)plan+='IKKE BELYST: '+uncovered.map(i=>domains[i][0]).join(', ')+'. Afklar relevans frem for at antage, at områderne fungerer.';
-out.push({title:'10 · Begrundet undersøgelsesplan',body:plan});
-out.push({title:'11 · Manuskriptbaseret analyse og konkurrerende problemforståelser',body:crossAnalysis(active)});
-let conversation='Indled med borgerens eget mål: Hvad er vigtigst for dig, at vi forstår eller hjælper med?\n\n';
-active.forEach((i,n)=>{const d=domains[i];conversation+=(n+1)+'. '+d[0]+'\n• '+d[4]+'\n• '+d[5]+'\n• Hvad fungerer allerede, og hvad hjælper dig med det?\n• Hvilken hjælp ønsker du selv?\n\nNoter fra samtalen: ______________________________________\n\n'});
-conversation+='Afslutning: Har vi overset noget vigtigt? Hvad vil du gerne have, der sker som det næste?\n\nEfter samtalen: Notér borgerens udsagn adskilt fra dine fortolkninger. Afklar eventuelle modstridende oplysninger og hvem der gør hvad.';
-conversation+='\nSITUATIONSTILPASSEDE OPFØLGNINGSSPØRGSMÅL:\n'+active.map(i=>domains[i][0]+': '+domainAnalyses[i].contrast+' '+domainAnalyses[i].system).join('\n')+'\n';
-conversation+='\nTVÆRGÅENDE SAMTALESPØRGSMÅL FRA MANUSKRIPTETS ANALYSE:\n'+manuscriptLenses.flatMap(l=>l.questions.slice(0,2).map(q=>'• '+q)).join('\n')+'\n';
-out.push({title:'12 · Samtaleguide til næste borgersamtale',body:conversation});
-out.push({title:'13 · Teoretisk og metodisk forankring',body:'VUM 2.0: Relationer, Samfundsliv, Kommunikation, Praktiske opgaver, Egenomsorg og Mobilitet er overtemaer under Aktivitet og deltagelse. Funktioner og forhold er en særskilt kategori med fire overtemaer. Omgivelser er overtema under den særskilte kategori Omgivelsesfaktorer med undertemaerne Personer i netværk, Boligområde og Holdninger i omgivelserne. Omgivelsesfaktorer beskrives under Omgivelser; deres betydning for aktiviteter og deltagelse beskrives under de relevante aktivitetstemaer.\n\nICF anvendes som begrebsramme til at analysere samspillet mellem funktioner, aktivitet, deltagelse og omgivelser. Recovery-orienteret rehabilitering begrunder, at borgerens egne mål og ressourcer indgår i afdækningen. Materielle vilkår, personstøtte og barrierer er alternative analytiske forklaringer, ikke konstaterede årsager.\n\nKildegrundlag: Social- og Boligstyrelsen, Udredningstemaerne i VUM 2.0 med inspirationsspørgsmål (særligt s. 5 og 14); Social- og Boligstyrelsen, VUM 2.0 metodehåndbog (kontrollér nyeste udgave); WHO (2001), International Classification of Functioning, Disability and Health; manuskriptet Vidensbaseret socialt arbejde: Fra viden til faglig vurdering; Frontlinje, aktører, magt og relation; Anerkendelse, borgerinddragelse og dømmekraft. Manuskriptets kildehenvisninger er ikke selvstændigt originalkildeverificeret her. Kontroller altid den gældende VUM-vejledning og relevant lovgivning.\n\nPrototypen er ikke et officielt VUM-redskab, en valideret screening eller en automatisk juridisk vurdering.'});
+}else out.push({title:'03 · Næste undersøgelse',body:'Ingen områder er markeret som udfordring. Det er ikke dokumentation for fravær af behov. Afklar henvendelsens formål og relevansen af de ubelyste temaer.'});
+let cross='';
+if(active.includes(7))cross+='OMGIVELSER: Beskriv personer i netværk, boligområde og holdninger i omgivelserne under Omgivelsesfaktorer. Beskriv deres betydning for konkrete aktiviteter under de relevante aktivitetstemaer. Omgivelsesbarrierer er ikke automatisk individuelle funktionsnedsættelser.\n\n';
+if(active.some(i=>state.domains[i].mechanisms.some(j=>j===1||j===3)))cross+='STØTTE OG OMGIVELSER: Afklar hvem der udfører hvilke delhandlinger, og om den aktuelle udførelse afhænger af støtte. Udsæt ikke borgeren for en uforsvarlig afprøvning uden nødvendig hjælp.\n\n';
+if(active.length>1)cross+='TVÆRGÅENDE: Undersøg om flere markeringer beskriver samme hændelse, og undgå at tælle samme forhold som flere selvstændige problemer.\n\n';
+cross+='MANUSKRIPTETS KORREKTIVER\n• Observation, fortolkning og vurdering: Hvilket belæg har vi for hver påstand?\n• Borgerinddragelse: Hvor afviger borgerens problemforståelse fra myndighedens?\n• Frontlinje og magt: Kan kontaktform, krav eller organisering være en del af problemet?\n• Ressourcer: Hvad fungerer allerede, og under hvilke betingelser?';
+out.push({title:String(out.length+1).padStart(2,'0')+' · Tværgående analyse',body:cross});
+let plan='Prioriter efter henvendelsens formål, mulig alvor, oplysningernes kvalitet og hvad der kan afklares med mindst mulig belastning. Rækkefølgen her følger skemaet og er ikke en automatisk faglig prioritering.\n\n';
+active.forEach((i,n)=>{plan+=(n+1)+'. '+domains[i][0]+': '+domainAnalyses[i].contrast+'\nMetode: Konkret hændelsesbeskrivelse og borgersamtale. Supplér kun med andre kilder, når det er relevant og lovligt.\n\n'});
+if(uncovered.length)plan+='IKKE BELYST: '+uncovered.map(i=>domains[i][0]).join(', ')+'. Afklar relevans, ikke alle temaer skal undersøges lige grundigt.';
+out.push({title:String(out.length+1).padStart(2,'0')+' · Undersøgelsesplan',body:plan});
+let guide='Indled: Hvad vil du gerne have, vi forstår og hjælper med?\n\n';
+active.forEach((i,n)=>{guide+=(n+1)+'. '+domains[i][0]+'\n• '+domains[i][5]+'\n• '+domainAnalyses[i].contrast+'\n• '+domainAnalyses[i].resource+'\n\nNoter: ______________________________________________\n\n'});
+guide+='Afslut: Hvad har vi misforstået? Hvad skal vi undersøge sammen som det næste?\n\nEfter samtalen: Adskil borgerudsagn, observationer, andre kilder, fortolkninger og faglig vurdering.';
+out.push({title:String(out.length+1).padStart(2,'0')+' · Forberedelse til borgersamtale',body:guide});
+out.push({title:String(out.length+1).padStart(2,'0')+' · Fagligt grundlag og afgrænsning',body:'VUM 2.0 organiserer temaer og oplysninger. Omgivelser hører under kategorien Omgivelsesfaktorer. Manuskriptets kapitler Fra viden til faglig vurdering; Frontlinje, aktører, magt og relation; og Anerkendelse, borgerinddragelse og dømmekraft bidrager med analytiske spørgsmål om belæg, problemforståelse, magt og handlemuligheder.\n\nHenvisningerne er analytiske afsæt, ikke dokumentation for en bestemt årsag eller interventionseffekt. Metode og teori er ikke selvstændigt valideret som screeningsinstrument. Der træffes ingen automatisk juridisk afgørelse.'});
 return out;
 }
 function report(){return 'INNOSOCIA · SAGÅBNING\nForeløbig socialfaglig screening · '+new Date().toLocaleDateString('da-DK')+'\n\n'+sections().map(s=>s.title.toUpperCase()+'\n\n'+s.body).join('\n\n────────────────────────\n\n')}
