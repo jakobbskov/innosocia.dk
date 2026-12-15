@@ -8,12 +8,14 @@ html = (dist / "index.html").read_text(encoding="utf-8")
 assert "Prøv Innosocia Lab" in html
 assert 'href="/lab/"' in html and 'Privatliv og data' in html
 assert not any(term in html.lower() for term in ('bogserie','fagbog','udgivelsesdato','bøgerne'))
-lab = {"lab/index.html", "lab/lab.js", "lab/lab.css"}
+lab = {"lab/index.html", "lab/lab.js", "lab/lab.css", "lab-v2/index.html"}
 for name in lab:
     text = (dist / name).read_text(encoding="utf-8")
     assert text and not any(w in text.lower() for w in ("document.cookie","localstorage","sessionstorage","indexeddb","sendbeacon","googletagmanager"))
 assert 'src="lab.js"' in (dist / 'lab/index.html').read_text()
 assert "Under udvikling" in html
+assert (dist / "lab-v2/index.html").is_file()
+assert "Klikbaseret faglig behovstest" in (dist / "lab-v2/index.html").read_text(encoding="utf-8")
 assert "<script" not in html.lower(), "Unexpected JavaScript"
 for p in dist.rglob("*"):
     if p.is_file():
