@@ -15,7 +15,7 @@ for name in lab:
 assert 'src="lab.js"' in (dist / 'lab/index.html').read_text()
 assert "Under udvikling" in html
 assert (dist / "lab-v2/index.html").is_file()
-assert "Klikbaseret faglig behovstest" in (dist / "lab-v2/index.html").read_text(encoding="utf-8")
+assert "Fra problem til brugbart redskab" in (dist / "lab-v2/index.html").read_text(encoding="utf-8")
 assert "<script" not in html.lower(), "Unexpected JavaScript"
 for p in dist.rglob("*"):
     if p.is_file():
