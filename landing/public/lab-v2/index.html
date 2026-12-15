@@ -22,6 +22,36 @@ const manuscriptLenses=[
 {title:'Institutionelle og relationelle betingelser',basis:'Hovedbogen: Frontlinje, aktører, magt og relation',why:'Et problem kan opstå eller forstærkes af kontaktform, adgangskrav, organisering og magtasymmetri. Manglende samarbejde er ikke automatisk manglende motivation.',questions:['Har tidligere møder med myndigheden betydning for borgerens tillid?','Er kommunens krav, kontaktform eller ansvarsfordeling en del af vanskeligheden?','Hvem har mulighed for at ændre de institutionelle betingelser?']},
 {title:'Ressourcer og handlemuligheder',basis:'Hovedbogen: Borgeren som aktør; VUM 2.0: recovery-orienteret rehabilitering',why:'Ressourcer er ikke blot personlige egenskaber. De afhænger også af muligheder, netværk og adgang til støtte, som borgeren ønsker at bruge.',questions:['Hvornår lykkes aktiviteten allerede, og hvad er anderledes i de situationer?','Hvilke relationer, rutiner og muligheder ønsker borgeren at bygge videre på?','Er den mulige ressource faktisk tilgængelig og ønsket?']}
 ];
+
+const domainAnalyses=[
+{event:'en konkret kontakt med en person eller et fællesskab',system:'Er kontakten vanskelig på grund af forventninger, adgang til fællesskaber eller erfaringer med afvisning?',contrast:'Er det manglende mulighed for relationer eller et aktivt ønske om mindre kontakt?',resource:'Hvilke relationer opleves som trygge og ønskede?'},
+{event:'en konkret situation med bolig, økonomi, arbejde, uddannelse eller offentlig deltagelse',system:'Er adgangskrav, økonomi, transport eller myndighedsprocedurer en del af vanskeligheden?',contrast:'Er det aktiviteten selv, adgangen til den eller et andet mål, borgeren prioriterer?',resource:'Hvilke rettigheder, erfaringer og faktiske adgangsmuligheder kan understøtte målet?'},
+{event:'en konkret besked, samtale eller digital kontakt',system:'Var informationen forståelig og tilgængelig, og var kontaktformen passende?',contrast:'Skyldes et manglende svar forståelse, adgang, tillid eller et bevidst valg?',resource:'Hvilken kommunikationsform fungerer, og under hvilke betingelser?'},
+{event:'en konkret praktisk opgave fra start til slut',system:'Er opgaven påvirket af boligforhold, hjælpemidler, økonomi eller organiseringen af støtten?',contrast:'Er opgaven gennemført selvstændigt eller gennemført ved hjælp fra andre?',resource:'Hvilke delhandlinger klarer borgeren allerede, og hvad gør dem mulige?'},
+{event:'en konkret situation med egenomsorg i hverdagen',system:'Har tilgængelighed, støtteform eller adgang til sundhedsydelser betydning?',contrast:'Er der tale om vanskelighed, et selvvalgt mønster eller uenighed om mål?',resource:'Hvilke rutiner og tilpasninger opleves hjælpsomme af borgeren?'},
+{event:'en konkret rejse, bevægelse eller transportopgave',system:'Er der fysiske barrierer, utilgængelig transport eller manglende ledsagemuligheder?',contrast:'Er begrænsningen knyttet til aktiviteten, omgivelserne eller begge dele?',resource:'Hvor og hvordan fungerer mobiliteten allerede bedre?'},
+{event:'en konkret aktivitet, som et fysisk, psykisk eller socialt forhold angiveligt påvirker',system:'Er der andre forklaringer end det oplyste helbreds- eller funktionsforhold?',contrast:'Hvad er dokumenteret om aktivitetens udførelse, og hvad er alene antaget ud fra en betegnelse?',resource:'Hvilke strategier og omstændigheder reducerer den oplevede vanskelighed?'},
+{event:'en konkret situation påvirket af personer i netværk, boligområde eller holdninger i omgivelserne',system:'Hvilke krav, normer, fysiske rammer eller institutionelle procedurer fremmer eller hæmmer aktiviteten?',contrast:'Er barrieren en egenskab ved omgivelserne frem for ved borgeren, og varierer den med konteksten?',resource:'Hvilke omgivelser, relationer eller organisatoriske ændringer kan skabe bedre muligheder?'}
+];
+function tailoredInquiry(i){
+const x=state.domains[i],d=domains[i],a=domainAnalyses[i],m=x.mechanisms;
+let b='UNDERSØG EN FAKTISK SITUATION\nBed borgeren beskrive '+a.event+'. Afklar, hvad borgeren selv gjorde, hvad andre gjorde, og hvad der konkret skete. Spørg til en situation, hvor det gik anderledes.\n\n';
+b+='KONKURRERENDE PROBLEMFORSTÅELSER\n'+a.contrast+'\n'+a.system+'\n\n';
+b+='MULIGE RESSOURCER\n'+a.resource+'\nUndersøg, om ressourcen er tilgængelig, stabil og ønsket af borgeren.\n\n';
+const tracks=[
+['Materielle vilkår','Hvilken konkret udgift, adgangsbarriere eller boligbetingelse påvirker situationen?','Sammenlign hvad der sker, når ressourcen er til rådighed, med når den ikke er.'],
+['Omgivelser og institutionskrav','Hvilken regel, kommunikationsform, fysisk ramme eller forventning skaber vanskeligheden?','Undersøg om situationen ændrer sig i andre omgivelser, og hvem der kan ændre betingelsen.'],
+['Aktivitetens delhandlinger','Hvilken del af aktiviteten er vanskelig: igangsætning, planlægning, udførelse eller afslutning?','Beskriv sidste hændelse trin for trin; undgå at slutte fra resultat til selvstændig funktionsevne.'],
+['Personstøtte og organisering','Hvad udfører borgeren, og hvad udfører en anden person?','Afklar støtteafhængighed uden at kræve, at borgeren afprøver aktiviteten uden nødvendig støtte.'],
+['Helbred og belastning','Hvilke konkrete situationer påvirkes, og hvad bygger den sammenhæng på?','Skeln borgerens oplevelse, eventuelle faglige oplysninger og rådgiverens fortolkning.'],
+['Mål, valg og medbestemmelse','Er dette et problem for borgeren, for andre eller for begge parter?','Afklar ønsket ændring, uenigheder og hvilke beslutninger borgeren kan påvirke.']
+];
+b+='MULIGE FORKLARINGSSPOR\n';
+if(m.length)m.forEach(j=>{const t=tracks[j];if(t)b+='• '+t[0]+': '+t[1]+'\n  Undersøgelse: '+t[2]+'\n'});
+else b+='Ingen forklaringsspor valgt. Begynd med borgerens perspektiv og en konkret hændelse, før hypoteser opstilles.\n';
+b+='\nFAGLIGT MODSPØRGSMÅL\nHvilken oplysning ville kunne afkræfte vores foretrukne forklaring?\n\nNÆSTE HANDLING\nAftal med borgeren, hvilken konkret hændelse eller oplysning der skal belyses først, hvorfor den er relevant, og hvem der følger op. Dokumentér udsagn, kilder, fortolkninger og uafklarede forhold særskilt.';
+return b;
+}
 function crossAnalysis(active){
 let b='Dette er analytiske undersøgelsesspor udledt af manuskriptets argumenter. De er ikke konstaterede årsager, validerede spørgsmål eller automatisk evidens for en indsats.\n\n';
 manuscriptLenses.forEach((l,i)=>{b+=(i+1)+'. '+l.title+'\nFagligt afsæt: '+l.basis+'\nHvorfor undersøge det: '+l.why+'\nForslag til afklaring:\n'+l.questions.map(q=>'• '+q).join('\n')+'\n\n'});
@@ -45,7 +75,7 @@ if(x.mechanisms.length){
 b+='\n\nMULIGE FORKLARINGER OG HVORDAN DE KAN UNDERSØGES';
 x.mechanisms.forEach(j=>{const t=theory[j];b+='\n\n• '+t[0]+' ('+t[1]+')\n'+t[2]+'\nSpørgsmål: '+t[3]});
 }else b+='\n\nDer er endnu ikke udvalgt forklaringshypoteser. Begynd med en konkret beskrivelse af situationen og borgerens eget perspektiv.';
-b+='\n\nNÆSTE SKRIDT\nAftal med borgeren en konkret situation, der kan beskrives trin for trin. Skeln mellem borgerudsagn, observationer, andre kilders oplysninger og faglige fortolkninger.';
+b+='\n\nSITUATIONSTILPASSET UNDERSØGELSE\n'+tailoredInquiry(i);
 }else if(x.status===0){uncovered.push(i);b+='\n\nIkke belyst er ikke det samme som fravær af vanskeligheder. Afklar, om området er relevant for henvendelsen.'}
 else if(x.status===3)b+='\n\nRESSOURCE: Afklar hvordan den fungerer i praksis, hvad der understøtter den, og om borgeren ønsker at bruge den i det videre forløb.';
 else b+='\n\nForeløbigt fravalgt. Genovervej relevans, hvis nye oplysninger peger på dette område.';
@@ -61,6 +91,7 @@ out.push({title:'11 · Manuskriptbaseret analyse og konkurrerende problemforstå
 let conversation='Indled med borgerens eget mål: Hvad er vigtigst for dig, at vi forstår eller hjælper med?\n\n';
 active.forEach((i,n)=>{const d=domains[i];conversation+=(n+1)+'. '+d[0]+'\n• '+d[4]+'\n• '+d[5]+'\n• Hvad fungerer allerede, og hvad hjælper dig med det?\n• Hvilken hjælp ønsker du selv?\n\nNoter fra samtalen: ______________________________________\n\n'});
 conversation+='Afslutning: Har vi overset noget vigtigt? Hvad vil du gerne have, der sker som det næste?\n\nEfter samtalen: Notér borgerens udsagn adskilt fra dine fortolkninger. Afklar eventuelle modstridende oplysninger og hvem der gør hvad.';
+conversation+='\nSITUATIONSTILPASSEDE OPFØLGNINGSSPØRGSMÅL:\n'+active.map(i=>domains[i][0]+': '+domainAnalyses[i].contrast+' '+domainAnalyses[i].system).join('\n')+'\n';
 conversation+='\nTVÆRGÅENDE SAMTALESPØRGSMÅL FRA MANUSKRIPTETS ANALYSE:\n'+manuscriptLenses.flatMap(l=>l.questions.slice(0,2).map(q=>'• '+q)).join('\n')+'\n';
 out.push({title:'12 · Samtaleguide til næste borgersamtale',body:conversation});
 out.push({title:'13 · Teoretisk og metodisk forankring',body:'VUM 2.0: Relationer, Samfundsliv, Kommunikation, Praktiske opgaver, Egenomsorg og Mobilitet er overtemaer under Aktivitet og deltagelse. Funktioner og forhold er en særskilt kategori med fire overtemaer. Omgivelser er overtema under den særskilte kategori Omgivelsesfaktorer med undertemaerne Personer i netværk, Boligområde og Holdninger i omgivelserne. Omgivelsesfaktorer beskrives under Omgivelser; deres betydning for aktiviteter og deltagelse beskrives under de relevante aktivitetstemaer.\n\nICF anvendes som begrebsramme til at analysere samspillet mellem funktioner, aktivitet, deltagelse og omgivelser. Recovery-orienteret rehabilitering begrunder, at borgerens egne mål og ressourcer indgår i afdækningen. Materielle vilkår, personstøtte og barrierer er alternative analytiske forklaringer, ikke konstaterede årsager.\n\nKildegrundlag: Social- og Boligstyrelsen, Udredningstemaerne i VUM 2.0 med inspirationsspørgsmål (særligt s. 5 og 14); Social- og Boligstyrelsen, VUM 2.0 metodehåndbog (kontrollér nyeste udgave); WHO (2001), International Classification of Functioning, Disability and Health; manuskriptet Vidensbaseret socialt arbejde: Fra viden til faglig vurdering; Frontlinje, aktører, magt og relation; Anerkendelse, borgerinddragelse og dømmekraft. Manuskriptets kildehenvisninger er ikke selvstændigt originalkildeverificeret her. Kontroller altid den gældende VUM-vejledning og relevant lovgivning.\n\nPrototypen er ikke et officielt VUM-redskab, en valideret screening eller en automatisk juridisk vurdering.'});
