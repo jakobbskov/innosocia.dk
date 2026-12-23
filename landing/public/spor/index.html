@@ -1,0 +1,1604 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Spor 0.4 · Sagsoplysning · Innosocia</title>
+<style>:root{--ink:#172f33;--muted:#51676c;--green:#006454;--pine:#103b39;--mint:#e4f4ee;--bg:#f3f6f6;--line:#dce5e4;--blue:#305b8a;--bluebg:#eaf1ff;--amber:#885317;--amberbg:#fff2d6;--violet:#63458a;--violetbg:#f1edfc;--shade:0 2px 4px #153d3710,0 8px 25px #043b3003;--round:19px;--g:clamp(20px,2.4vw,36px);--font:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);background:var(--bg);font:1rem/1.53 var(--font);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body:has(dialog[open]){overflow:hidden}
+button,input,textarea,select{font:inherit;color:inherit}
+button,summary,select{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:1.28;padding:10px 15px;min-height:42px;font-size:.90625rem;font-weight:600;letter-spacing:-.009em;background:white;border:1px solid #cbd9d7;border-radius:10px;color:#234843;transition:box-shadow .16s,background .16s,border-color .16s;overflow-wrap:anywhere}
+button:hover:not(:disabled){background:#eff7f4;border-color:#accbc3}
+button:active:not(:disabled){box-shadow:inset 0 0 0 2px #10383314}
+button:disabled{opacity:.42;cursor:default}
+.primary{color:white;background:var(--green);border-color:var(--green);box-shadow:0 2px 2px #0e332e14;min-height:46px;padding:12px 19px;font-size:.96875rem}
+.primary:hover:not(:disabled){background:#004d40;border-color:#004d40}
+.ghost,.link,.iconbtn{background:transparent;border-color:transparent;color:var(--green);padding:7px 10px}
+.link{padding:4px 0;min-height:32px;text-align:left;text-decoration-color:#8abbab;text-underline-offset:4px}
+.link:hover:not(:disabled){text-decoration:underline;background:transparent;border-color:transparent}
+.iconbtn{color:#48635e;width:40px;height:40px;min-height:40px;padding:6px;flex-shrink:0}
+.danger{color:#983f31}
+.textbtn{border:0;background:transparent;padding:0;min-height:0;text-align:left;justify-content:start;font:inherit}
+.small{font-size:.875rem;min-height:36px;padding:7px 10px}
+:focus-visible{outline:3px solid #299e8b;outline-offset:3px}
+main:focus,[tabindex="-1"]:focus{outline:none}
+[hidden]{display:none!important}
+a{color:var(--green);text-underline-offset:3px}
+.wrap{width:min(1196px,calc(100% - 88px));margin-inline:auto}
+h1,h2,h3,h4,p,blockquote,ul,figure,dl,dd{margin:0}
+h1,h2,h3,h4{line-height:1.2;font-weight:660;letter-spacing:-.03em;text-wrap:pretty}
+h1{font-size:clamp(1.7rem,2.3vw,2.125rem)}
+h2{font-size:1.3125rem}h3{font-size:1.125rem}h4{font-size:1rem;letter-spacing:-.01em}
+p,li,h1,h2,h3,h4,span,div,blockquote,strong,small{overflow-wrap:anywhere}
+.flowtext{white-space:pre-wrap;overflow-wrap:anywhere}
+.muted,.lead{color:var(--muted)}
+.secondary{font-size:.90625rem;color:var(--muted);line-height:1.5}
+.eyebrow{font-size:.75rem;font-weight:700;letter-spacing:.085em;text-transform:uppercase;color:#506965}
+.hint,small{font-size:.8125rem;line-height:1.45;color:var(--muted)}
+svg.ico{width:19px;height:19px;flex-shrink:0;vertical-align:middle;stroke-width:1.85}
+i[data-icon]{display:inline-flex}
+.rows{display:grid;gap:14px}.rows.tight{gap:8px}
+.flex,.actions,.between,.line{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between}.actions{flex-wrap:wrap}.line{gap:7px}
+.start{align-items:flex-start}.grow{flex:1}
+.skip{position:absolute;top:-140px;z-index:20;padding:12px;background:white}.skip:focus{top:0}
+header{background:#0f3837;color:white}
+.mast{display:flex;align-items:center;height:68px;gap:34px}
+.brand,.phase,.tools,.profile,.casebar,.tabs,.avatar,.badge,.token{display:flex;align-items:center}
+.brand{font-weight:750;font-size:1.44rem;letter-spacing:-1.1px;line-height:1;flex-shrink:0}
+.brand span{color:#8ce4bf}
+.brand i,.phase i{display:block;width:1px;height:21px;background:#ffffff4a;margin-inline:16px}
+.brand strong{font-size:1.1875rem;font-weight:500;letter-spacing:-.45px}
+.brandicon{display:grid;place-items:center;width:34px;height:34px;background:#a0ebca;color:#144e43;border-radius:11px;margin-right:10px}
+.brandicon svg.ico{width:23px;height:23px;stroke-width:2.1}
+.phase{font-size:.9375rem;color:#deeee9}.phase span{color:#b4ccc9;font-weight:500}.phase i{background:#81ac9b;height:4px;width:4px;border-radius:50%;margin:0 10px}
+.tools{margin-left:auto;gap:4px}
+.tools button{min-width:40px;padding:8px;min-height:40px;color:#edfaf5;background:transparent;border:0}
+.tools button:nth-child(3){margin:0 0 0 8px;padding-inline:12px;font-weight:500;background:#ffffff10}
+.tools button:hover:not(:disabled){border:0;background:#ffffff25}
+.tools :focus-visible{outline-color:#a0ebca}
+#bar{background:white;border-bottom:1px solid var(--line)}
+.casebar{min-height:82px;justify-content:space-between;gap:25px}
+.profile{gap:12px}
+.avatar{background:#dff1ed;border:1px solid #c6e4de;color:#175e50;width:43px;height:43px;border-radius:50%;justify-content:center;font-size:1.25rem;font-weight:600;flex-shrink:0}
+.profile .user{max-width:28vw;font-size:1.16rem;font-weight:690;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.3}
+.profile small{display:block;margin-top:1px}
+.profile .iconbtn{display:none}
+.tabs{align-self:stretch;gap:26px}
+.tabs button{position:relative;padding:0 3px;border:0;border-radius:0;color:#52666b;font-size:.96875rem;background:white;font-weight:540}
+.tabs button:hover:not(:disabled){color:var(--green);background:white}
+.tabs button:after{content:'';position:absolute;bottom:0;left:0;right:0;border-radius:4px 4px 0 0;height:3px}
+.tabs button[aria-current]{color:var(--green);font-weight:680}
+.tabs button[aria-current]:after{background:#007c66}
+.tabs .num{font-size:.78125rem;line-height:1.5;border-radius:6px;background:#eef2f1;padding:1px 6px}
+.tabs [aria-current] .num{background:#daf1e9;color:#125a47}
+main{padding-top:30px}
+.grid{display:grid;grid-template-columns:clamp(260px,25.5%,305px) minmax(0,1fr);gap:clamp(20px,2.1vw,30px);align-items:start}
+.panel{background:white;border:1px solid var(--line);border-radius:var(--round);box-shadow:var(--shade)}
+.pad{padding:var(--g)}
+.aside{display:grid;gap:19px}
+.sidebox{padding:19px 13px 12px}
+.asidehead{margin:0 5px 11px 8px}
+.asidehead h2{font-size:1.0625rem;letter-spacing:-.01em}
+.asidehead button{min-height:33px;width:33px;height:33px}
+.tasklist{display:grid;gap:5px}
+.task{display:flex;align-items:flex-start;justify-content:flex-start;background:none;padding:15px 11px;gap:11px;width:100%;text-align:left;color:var(--ink);border:1px solid transparent;border-radius:13px;font-size:.96875rem;font-weight:650}
+.task:hover:not(:disabled){background:#f5f8f7}
+.task.active{background:#e5f4ee;border:1px solid #a8d7c6;color:#124c41}
+.task .label{display:grid;gap:6px;flex:1;line-height:1.32}
+.task .label small{display:flex;align-items:center;gap:5px;font-weight:500;font-size:.84375rem;color:#516c65}
+.task .label small.attn{color:#824913}
+.task .label small svg{width:15px;height:15px}
+.task .end{color:#267761;align-self:center;width:16px}
+.taskicon{padding:8px;display:grid;place-items:center;border:1px solid #dfeae5;background:white;border-radius:11px;color:#29685c}
+.task.active .taskicon{border-color:#c4e6d9}
+.side-actions{display:grid;grid-template-columns:1fr;gap:4px;margin:12px 5px 0;padding-top:12px;border-top:1px solid var(--line)}
+.side-actions button{justify-content:flex-start}
+.intro{padding:10px 16px}
+.intro h3{font-size:1rem;letter-spacing:-.01em}.intro p{font-size:.9425rem;color:#3d575a;margin:5px 0 20px}
+blockquote{font-family:Georgia,"Times New Roman",serif;font-size:1.105rem;color:#184f45;line-height:1.48}
+.intro blockquote{margin-top:7px;border-left:3px solid #81b9a5;padding:0 0 0 15px}
+.mobileOnly{display:none}
+.hd .lead{max-width:72ch;margin-top:12px;line-height:1.55}
+.hd .between{margin-bottom:7px}
+.hd .between .iconbtn{margin-right:-7px}
+.badge{width:fit-content;display:inline-flex;background:var(--mint);color:#106049;font-size:.84375rem;font-weight:600;padding:5px 10px;border-radius:99px;gap:6px;line-height:1.3}
+.badge svg.ico{width:16px;height:16px}
+.badge.review,.badge.missing,.warn{background:var(--amberbg);color:#734309}
+.badge.assess,.badge.blue{background:var(--bluebg);color:var(--blue)}
+.badge.closed{background:#e9efef;color:#45565b}
+.badge.white{background:white;border:1px solid var(--line);color:#44645a}
+.mainCard{padding:clamp(18px,2.1vw,32px) var(--g) 0}
+.mainCard>.hd{margin-bottom:22px}
+.map{position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(116px,23%,182px) minmax(0,1fr);align-items:center;padding:21px;border-radius:15px;border:1px solid #dbe6e5;background:radial-gradient(#cfdedbe0 .82px,transparent .85px) 0 0/14px 14px,#f5f9f8}
+.node{display:flex;align-self:stretch;justify-content:flex-start;background:white;text-align:left;align-items:center;gap:12px;padding:16px 14px;border:1px solid #d6e2e1;box-shadow:0 2px 3px #122e2b09;border-radius:13px;color:var(--ink);line-height:1.35}
+.node.chosen{box-shadow:0 0 0 2px var(--green)}
+.node b{font-size:1rem;letter-spacing:-.016em;display:block;margin:4px 0}
+.node small{font-weight:500;color:#526967;font-size:.8rem}
+.node .line{font-size:.8rem;font-weight:550;gap:5px;color:var(--green);margin-top:6px}
+.node .line svg{width:14px;height:14px}
+.token{flex-shrink:0;width:42px;height:42px;justify-content:center;border-radius:13px;background:var(--mint);color:var(--green)}
+.token.F{background:var(--bluebg);color:var(--blue)}.token.E{color:var(--amber);background:var(--amberbg)}
+.token svg{width:23px;height:23px;stroke-width:1.7}
+.node .token{align-self:flex-start}
+.bridge{display:flex;justify-content:center;align-items:center;position:relative;isolation:isolate;color:#456a64}
+.bridge:before{content:'';position:absolute;z-index:-1;width:100%;top:50%;border-top:2px dashed #7ba89a}
+.bridge:after{content:'';position:absolute;left:-4px;right:-4px;top:calc(50% - 4px);height:9px;background:radial-gradient(circle,#4b8f79 4px,transparent 4.5px) left/9px 9px no-repeat,radial-gradient(circle,#4b8f79 4px,transparent 4.5px) right/9px 9px no-repeat;z-index:-1}
+.bridge span{background:#f5f9f8;max-width:calc(100% - 25px);text-align:center;padding:5px 8px;border:1px solid #dce8e4;font-size:.78125rem;line-height:1.32;font-weight:600;border-radius:10px}
+.bridge svg{display:none}
+.evidence{padding:17px 4px 0;display:grid;gap:12px}.evidence .note{border-left:3px solid #b5cfc6;padding:0 0 0 15px}
+.inset{padding:18px;background:#f5f8f8;border-radius:13px;border:1px solid #e4ecea}
+.plan{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:24px;padding:27px 0 30px;align-items:center}
+.plan h2{margin-bottom:8px;font-size:1.18rem;letter-spacing:-.02em}
+.plan p{line-height:1.55;color:#30484c}
+.plan .actions{margin-top:21px}
+.footbar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin:0 calc(-1 * var(--g));padding:11px var(--g);border-top:1px solid #e4eae9}
+.footbar button,.footbar button svg{font-size:.875rem;color:#496660}
+.footbar button svg,.line.small svg{width:17px;height:17px}
+.paper{position:relative;width:124px;height:120px;transform:rotate(6deg);justify-self:center;align-self:center}
+.paper:before{content:'';position:absolute;background:#d9eee7;width:110px;height:103px;border-radius:65% 35% 54% 46%;inset:10px 2px 0 6px;transform:rotate(-25deg)}
+.paper .back,.paper .sheet{position:absolute;width:72px;height:90px;border:1.7px solid #225b52;border-radius:8px;top:12px;left:24px}
+.paper .back{background:#69b59b;transform:rotate(-19deg);left:18px;top:16px}
+.sheet{background:white;transform:rotate(3deg);padding:11px 10px;display:grid;align-content:start;gap:7px;box-shadow:0 3px #0c584924}
+.sheet b{width:23px;height:8px;border-radius:2px;background:#3b8272}
+.sheet i,.sheet em{display:block;height:3px;border-radius:3px;background:#9cbbb2}
+.sheet i:nth-child(3){width:66%}.sheet em{border-top:1px dashed #659486;background:none;margin-top:5px}
+.sheet i:last-child{width:40%;background:#428471;justify-self:end}
+.pen{background:linear-gradient(90deg,#ffdf8a 64%,#e8904a 65%);width:13px;height:69px;position:absolute;border-radius:4px 4px 1px 1px;border:1.6px solid #204c46;transform:rotate(29deg);bottom:14px;right:20px;box-shadow:2px 2px #a5bdb35e}
+.pen:before{content:'';background:#f4a89c;height:9px;display:block;border-radius:2px 2px 0 0;border-bottom:3px double #0e433a}
+.pen:after{content:'';display:block;border-top:13px solid #204c46;border-left:6px solid transparent;border-right:6px solid transparent;position:absolute;bottom:-13px;left:-1px}
+.bubbles{position:relative;background:#e6f4ee;border-radius:50%;width:115px;height:106px;display:grid;place-items:center;color:#26564e}
+.bubbles svg.ico{width:84px;height:84px;stroke-width:1.05;fill:#fff6d8;transform:rotate(-8deg)}
+.section{margin:23px 0}.section h2{margin-bottom:10px}
+.divided{border-top:1px solid var(--line);margin-top:22px;padding-top:20px}
+.blurb,.flash{border-radius:11px;padding:13px 15px;font-size:.925rem;line-height:1.55}
+.blurb{color:#2c6259;background:#edf7f3}
+.flash{color:#774909;background:#fff3dc}
+.flash .link{color:inherit;text-decoration:underline}
+.blurb .line,.flash .line{font-weight:650}
+.blurb p,.flash p{margin:4px 0}
+details{border-top:1px solid var(--line);margin-top:15px}
+summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;list-style:none;color:#275d54;font-size:.95rem;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'';border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:rotate(45deg);width:7px;height:7px;flex-shrink:0;margin:0 6px 3px 4px}
+details[open]>summary:after{transform:rotate(225deg);margin:4px 6px 0 4px}
+details[open]{padding-bottom:11px}
+details>p+p{margin-top:10px}
+.changeBlock{margin:20px 0}
+.changes{display:grid;grid-template-columns:1fr 1.15fr;border:1px solid #d5e4de;border-radius:14px;overflow:hidden}
+.changes>div{background:#f7f9f9;padding:18px}
+.changes>div:last-child{background:#e8f6f0;border-left:1px solid #cfe2da}
+.changes .line{font-weight:660;font-size:.93rem;margin-bottom:8px}
+.changes p{font-size:.955rem;line-height:1.53}
+.changes .latest .line{color:#0a6854}
+.changes .hint{display:block;margin-top:8px}
+.changes details{margin-top:10px}
+.changes details summary{font-size:.865rem;padding:10px 0 2px}
+.impact{margin:14px 0 0;display:grid;gap:7px}
+.impact button{justify-content:flex-start;background:#fff9eb;border:1px solid #f1e0bb;color:#76501a;text-align:left}
+.impact button .ico:last-child{margin-left:auto}
+.listnote{position:relative;margin:0 0 12px 9px;border-left:2px solid #cde0d9;padding:3px 0 10px 20px}
+.listnote:before{content:'';position:absolute;left:-7px;top:8px;background:#59957e;border:2px solid white;width:8px;height:8px;border-radius:50%;box-shadow:0 0 0 1px #b4d2c8}
+.listnote p{margin-top:4px}
+.listnote:last-child{margin-bottom:0}
+.ledger{padding-top:18px;margin-top:20px}
+.ledger>h2{font-size:1.14rem;margin-bottom:10px}
+.ledger>details{margin-top:4px}
+.ledger summary span{flex:1}
+.lite{background:#f5f8f7}
+.fileHead{margin-bottom:24px}.fileHead h1{margin-bottom:7px}
+.stack{display:grid;gap:18px}
+.entry{padding:16px 0;border-top:1px solid var(--line)}
+.entry:first-child{border-top:none}
+.entry p{margin:6px 0;font-size:1rem}
+.entry button.link{font-size:.875rem}
+.entry .line,.note .line{font-size:.88rem;font-weight:600;color:#3c635c}
+.note p{margin:6px 0 2px}
+.note,.entry,.group{scroll-margin:20px}
+.entry.new,.newnote{margin:9px 0;background:#ebf8f2;padding:16px;border:1px solid #b6dfcf;border-radius:12px}
+.entry.new+.entry{border:0}
+.group{padding:24px var(--g)}
+.group .eyebrow{margin-bottom:5px}
+.group h2{margin-top:4px;font-size:1.35rem}
+.group>section{margin-top:18px}
+.group>section h3{font-size:1rem}
+.group>section .entry{padding-block:12px}
+.group .entry:nth-child(2){border-top:0}
+.group .baseFoot{border-top:1px solid var(--line);padding-top:13px;margin-top:10px}
+.labelTitle{margin:0 0 6px}
+.rail{padding:17px}
+.rail nav{display:grid;gap:3px}
+.rail nav button{border:0;background:transparent;justify-content:start;padding:9px;text-align:left;gap:10px;color:#294c4d}
+.rail nav .ico{width:18px;height:18px}
+.rail nav button:hover{background:#ebf3ee}
+.rail h3{font-size:1.015rem;margin-bottom:9px}
+.empty{padding:26px 20px;border:1px dashed #aecac0;border-radius:16px;text-align:center;color:#385854;background:#fcfdfc}
+.empty p{margin:8px auto 15px;max-width:54ch}
+.pick{width:100%;text-align:left;justify-content:start;padding:15px;gap:15px;line-height:1.4}
+.pick span{display:grid;gap:4px}.pick small{font-weight:400;font-size:.9rem}
+.footlink{margin:12px 3px}.footlink .link{font-size:.875rem}
+footer{padding:25px 0 32px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+footer span{display:flex;align-items:center;gap:8px;color:#546969;font-size:.8125rem}
+footer .link{font-size:.85rem;flex-shrink:0;color:#44655c}
+footer svg.ico{width:16px;height:16px}
+dialog{padding:0;border:1px solid #cee2db;border-radius:21px;width:min(624px,calc(100% - 32px));max-width:none;max-height:calc(100vh - 46px);max-height:calc(100dvh - 46px);margin:auto;color:var(--ink);box-shadow:0 24px 120px #071f2136}
+dialog::backdrop{background:rgba(12,40,39,.45);backdrop-filter:blur(3px)}
+dialog[open]{display:flex;flex-direction:column;overflow:hidden}
+.dialogtop{padding:21px 26px 16px;flex:none;border-bottom:1px solid var(--line)}
+.dialogtop h2{font-size:1.4rem}
+.dialogtop .eyebrow{margin:0 0 4px;color:var(--green)}
+.dialogtop button{margin-right:-9px}
+dialog form{display:flex;flex-direction:column;min-height:0}
+.formbody{padding:21px 26px 25px;overflow:auto;overscroll-behavior:contain}
+.formbody>p+p{margin-top:12px}
+.formbody h3{margin:16px 0 8px}
+.formbody h3:first-child{margin-top:0}
+.dialogactions{border-top:1px solid var(--line);padding:15px 26px;display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.dialogactions:empty{display:none}
+.formbody .formerr:empty{display:none}
+.formerr{color:#9e3725;font-weight:600;margin-top:14px;font-size:.9rem}
+.field{display:grid;gap:6px;margin:17px 0 0}
+.field:first-child{margin-top:0}
+.field label,.fieldLabel,legend{font-weight:600;font-size:.951rem;line-height:1.35}
+.field small,.field .secondary{font-size:.875rem}
+input,select,textarea{width:100%;border:1.2px solid #b5c8c3;padding:11px 12px;background:white;border-radius:10px;line-height:1.43;font-size:1rem}
+textarea{display:block;min-height:90px;resize:vertical;field-sizing:content;max-height:40vh}
+textarea[rows="2"]{min-height:72px}
+textarea[readonly]{min-height:245px}
+::placeholder{color:#6a7c7b;opacity:1}
+select{appearance:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:2.5rem;background:linear-gradient(45deg,transparent 50%,#41645d 51%) calc(100% - 20px) 50% / 6px 6px no-repeat,linear-gradient(135deg,#41645d 50%,transparent 51%) calc(100% - 14px) 50% / 6px 6px no-repeat,#fff}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pair .field{margin-top:16px}
+fieldset{border:0;padding:0;margin:16px 0 0}legend{padding:0;margin-bottom:9px}
+.opts{display:flex;gap:8px}.opts label{display:flex;align-items:center;flex:1;cursor:pointer;gap:9px;font-size:.91rem;line-height:1.45;font-weight:550;border-radius:10px;padding:11px;border:1px solid #c3d5d0}
+.opts label:has(:checked){background:var(--mint);border-color:#4b9e86;color:var(--green)}
+input[type=radio],input[type=checkbox]{width:17px;height:17px;accent-color:var(--green);padding:0;margin:0;flex-shrink:0}
+.formbody .quiet{font-size:.875rem;margin-top:10px}
+.demo-line{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;background:#eff4fc;border-radius:10px;padding:10px 12px;gap:5px;color:#2a507b;margin-bottom:16px}
+.demo-line .link{color:#265383;font-size:.875rem;min-height:28px}
+.demo-line .line{font-size:.89rem;font-weight:600}
+.histrow{display:flex;gap:11px;align-items:center;width:100%;justify-content:start;text-align:left;margin-bottom:9px;min-height:54px}
+.histrow span{display:grid;gap:4px}.histrow small{font-weight:400}
+.histrow.future{border-style:dashed;color:#5a726e}
+.histrow.here:disabled{opacity:1;background:var(--mint);border-color:#c3dfd5;color:#005143}
+#toast{position:fixed;z-index:25;left:50%;transform:translateX(-50%);bottom:24px;border-radius:12px;background:#163d38;color:white;padding:13px 20px;width:max-content;max-width:calc(100vw - 28px);font-size:.93rem;box-shadow:var(--shade);pointer-events:none}
+#toast:empty{display:none}
+@media(min-width:1001px){.rail{position:sticky;top:16px;max-height:calc(100vh - 34px);overflow:auto}}
+@media(max-width:1130px){
+ .wrap{width:calc(100% - 52px)}.map{padding:15px;grid-template-columns:minmax(0,1fr) clamp(103px,22%,148px) minmax(0,1fr)}
+ .node{padding:12px;gap:8px;display:block}.node .token{width:32px;height:32px;border-radius:9px;margin-bottom:7px}.node .token svg{width:19px;height:19px}
+ .plan{grid-template-columns:1fr 94px;gap:10px}.paper,.bubbles{transform:scale(.8)}
+ .grid{grid-template-columns:252px minmax(0,1fr);gap:20px}
+}
+@media(max-width:970px){
+ .wrap{width:calc(100% - 40px)}.phase{font-size:.875rem}.mast{gap:20px}.phase span,.phase i{display:none}
+ .grid{grid-template-columns:220px minmax(0,1fr);gap:15px}.taskicon{display:none}.plan{display:block}.paper,.bubbles{display:none}.sidebox{padding-inline:9px}
+ .tabs{gap:14px}.map{padding:11px}.tabs button{font-size:.93rem}
+ .node b{font-size:.92rem}.bridge span{font-size:.75rem;padding-inline:4px;max-width:calc(100% - 16px)}
+ .changes{grid-template-columns:1fr}.changes>div:last-child{border:0;border-top:1px solid #d7e6df}
+}
+@media(max-width:800px){
+ .grid{grid-template-columns:minmax(0,1fr)}.desktopOnly{display:none!important}.mobileOnly{display:flex}
+ .profile .iconbtn{display:flex}.casebar{display:block;padding-top:12px}.profile{gap:10px}.profile .user{max-width:50vw}
+ .tabs{height:51px;justify-content:flex-start;gap:26px;margin-top:5px}
+ .tabs button{font-size:.95rem}.profile .iconbtn{margin-left:auto;border:1px solid var(--line)}
+ .mobilePicker{display:flex;align-items:center;gap:9px}.mobilePicker select{font-weight:570;background-color:white;flex:1}
+ .mobilePicker button{background:white;min-height:45px}
+ .mast{height:59px}.brand{font-size:1.32rem}.brand strong{font-size:1.05rem}
+ .tools button:nth-child(3){margin:0;padding:8px;background:transparent}.tools span{display:none}
+ main{padding-top:18px}
+ .fileHead{margin-bottom:17px}
+ .node{display:flex;gap:12px}.map{padding:16px;grid-template-columns:minmax(0,1fr) 24% minmax(0,1fr)}
+ .plan{display:grid;grid-template-columns:minmax(0,1fr) 90px}.paper,.bubbles{display:block}
+ .changes{grid-template-columns:1fr 1fr}.changes>div:last-child{border-top:0;border-left:1px solid #d7e6df}
+ footer{align-items:flex-start;flex-direction:column;gap:4px}footer span{align-items:flex-start}
+ .rail{padding:12px}.rail nav{display:flex;flex-wrap:wrap}
+}
+@media(max-width:620px){
+ :root{--g:17px;--round:16px}
+ .wrap{width:calc(100% - 26px)}.phase{display:none}.profile small{font-size:.8rem}
+ .tabs{justify-content:space-between;gap:6px}.tabs button{padding:0 2px;font-size:.91rem;gap:5px}.tabs button svg{width:17px;height:17px}.tabs button .num{font-size:.75rem;padding:0 5px}
+ .brandicon{width:29px;height:29px;margin-right:8px;border-radius:9px}.brandicon svg.ico{width:20px;height:20px}
+ .brand{font-size:1.22rem}.brand i{margin-inline:9px;height:18px}.mast{gap:4px}.tools{gap:0}.tools button{min-width:36px;padding:8px}
+ .avatar{width:37px;height:37px;font-size:1.1rem}.profile .user{font-size:1.06rem}
+ main{padding-top:14px}
+ .mainCard{padding-top:14px}.mainCard>.hd{margin-bottom:16px}.hd .between{margin-bottom:5px}
+ .hd .lead{margin-top:10px;font-size:.975rem;line-height:1.49}.hd h1{font-size:1.58rem}
+ .map{padding:10px;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);border-radius:12px}
+ .bridge span{display:none}.bridge svg{display:block;width:27px;height:27px;padding:4px;border:1px solid #bfd8cd;border-radius:50%;background:#fbfefd}
+ .node{display:block;padding:10px;border-radius:9px}.node b{font-size:.9rem}.node small{font-size:.765rem}.node .line{margin-top:5px}
+ .plan{display:block;padding:21px 0}.paper,.bubbles{display:none}
+ .plan .actions{margin-top:17px;gap:8px}.plan .actions button,.cta button{width:100%}
+ .plan h2{font-size:1.1rem}.plan p{font-size:.975rem}
+ .footbar{padding-block:9px;gap:4px}.footbar button.link{font-size:.8375rem;gap:5px}
+ .changes,.pair{grid-template-columns:1fr}.changes>div{padding:14px}.changes>div:last-child{border:0;border-top:1px solid #d7e6df}
+ .fileHead{display:grid;gap:12px}.fileHead h1{font-size:1.56rem}.fileHead .actions button.primary{font-size:.92rem}
+ .pair{gap:0}.group{padding-block:18px}.group h2{font-size:1.18rem}
+ .cutMobile{display:none}.tabs .cutMobile{display:inline}
+ dialog{width:calc(100% - 14px);border-radius:17px;max-height:calc(100dvh - 16px)}
+ .formbody{padding:16px 17px 22px}.dialogtop,.dialogactions{padding:12px 17px}.dialogtop h2{font-size:1.22rem}.dialogactions{gap:8px}.dialogactions button{font-size:.92rem}
+ .dialogactions .primary{flex:1;padding:11px 10px}.opts{flex-direction:column;gap:7px}
+ .mobilePicker select{font-size:.91rem}.mobilePicker{gap:5px}
+ .mobilePicker button{padding:9px 11px}.mobilePicker select,.mobilePicker button{border-radius:10px}
+}
+@media(max-width:420px){.tabs button>svg,.tabs button .cutMobile{display:none}.tabs button{font-size:.91rem}.node .line{font-size:.76rem}.node .token{width:29px;height:29px}.node{padding:8px}.node b{font-size:.88rem}.map{padding:8px;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr)}.footbar{column-gap:12px}.tools button{min-width:34px}.brand i{margin-inline:7px}.brand strong{font-size:1rem}}
+@media(max-width:365px){.brand strong,.brand i{display:none}.tabs button .num{display:none}.map{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 28px auto}.node{display:flex;align-items:center}.node .token{align-self:center}.node b{margin:1px 0;font-size:.935rem}.bridge:before{height:100%;width:0;border:0;border-left:2px dashed #8bad9f;top:0}.bridge:after{display:none}.bridge svg{display:none}.bridge span{display:block;padding:2px 6px}.node .line{margin:2px 0 0}}
+@media(prefers-reduced-motion:no-preference){dialog[open]{animation:appear .16s ease-out}@keyframes appear{from{transform:translateY(7px);opacity:.2}to{transform:translateY(0);opacity:1}}}
+.smallPhase{display:none}
+.focusentry{border-color:#83bfae;box-shadow:0 0 0 2px #c5e1d880}
+#nextWrap,#endWrap{margin:19px 0 0}
+#bar{position:sticky;top:0;z-index:5}
+.rail{top:101px;max-height:calc(100vh - 122px)}
+.entry,.group,.note{scroll-margin:100px}
+.navside{display:grid}
+@media(min-width:971px){.node{align-items:flex-start}}
+@media(max-width:800px){
+ .profile .focuscase{margin-left:auto}
+ #bar{top:-58px}
+ .entry,.group,.note{scroll-margin:78px}
+ .smallPhase{display:inline}
+}
+@media(max-width:620px){
+ .profile{height:40px}.tabs{height:46px}
+ #bar{top:-53px}
+ .readyBody{display:flex;flex-direction:column}
+ .readyBody .plan{order:1;padding:0 0 20px}
+ .readyBody .section{order:0;margin:0 0 21px}
+ .readyBody .evidenceMap{order:2;margin:0 0 17px}
+ .evidenceMap>.eyebrow{margin-bottom:8px;letter-spacing:.065em}
+ .mainCard .hd .lead{font-size:.944rem;line-height:1.45}
+ .mainCard>.hd{margin-bottom:19px}
+ .plan .actions{margin-top:15px}.plan h2{margin-bottom:5px}
+ .node b{hyphens:auto}.node .line{flex-wrap:wrap}
+ .map{grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr)}
+ .hd .between{margin-bottom:8px}
+ .impact button{padding:10px 12px}
+ .formbody .inset{padding:13px;font-size:.925rem}
+ .formbody .inset .secondary{font-size:.9rem}
+ .opts label{padding:10px 11px}
+ .dialogtop .eyebrow{font-size:.75rem}
+ .group .actions{gap:7px}
+ .demo-line .line{font-size:.875rem}
+ .dialogtop h2{font-size:1.2rem}
+}
+@media(max-width:399px){
+ .map{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 21px auto}
+ .node{display:flex;align-items:center;width:100%}.node .token{align-self:center;margin-bottom:0}
+ .node b{margin:2px 0 1px;font-size:.92rem}.node small{font-size:.79rem}.node .line{margin:2px 0 0}
+ .bridge:before{height:100%;width:0;border:0;border-left:2px dashed #7ba89a;top:0}
+ .bridge:after,.bridge span,.bridge svg{display:none}
+ .readyBody .bridge{height:21px}
+}
+@media(max-width:355px){.profile .focuscase svg{display:none}.profile .focuscase{padding:5px}.tabs button{font-size:.89rem}.user{max-width:38vw}.dialogactions{padding:12px}.footbar .link{min-height:40px}}
+@media(max-width:620px) and (max-height:550px){.dialogtop .eyebrow{display:none}.dialogtop,.dialogactions{padding-block:5px}.dialogtop h2{font-size:1.05rem}.dialogactions button{min-height:39px;padding-block:6px}}
+
+.chosenEvidence{outline:2px solid #258c70!important;outline-offset:1px;scroll-margin:88px 0 15px}
+.chosenEvidence .eyebrow{color:#19604f;margin-bottom:8px}
+@media(min-width:621px){.evidenceMap>.eyebrow{display:none}}
+@media(min-width:621px) and (max-width:970px){.smallPhase{display:none}}
+@media(max-width:620px){.task .label{font-size:.92rem}.newnote .actions{gap:4px 11px}.actions .link{min-height:37px}.entry .actions{gap:2px 6px}}
+
+
+/* Sammenhold oplysninger */
+.taskTools{gap:9px}
+.compareBtn{background:#edf8f4;border-color:#badacf;color:#065c4d;padding:8px 13px;font-size:.88rem;min-height:37px}
+.compareBtn:hover:not(:disabled){background:#d7eee5;border-color:#82b5a3}
+.badge.weigh{background:#eff1fc;color:#544582}
+dialog.comparison{width:min(1020px,calc(100vw - 42px))}
+.comparison .formbody{padding:0}
+.comparison .formerr:not(:empty){margin:12px 24px}
+.compareGrid{display:grid;grid-template-columns:1fr .97fr;align-items:start;background:linear-gradient(to right,#f5f8f7 50.72%,white 50.72%)}
+.origin,.interpret{padding:18px 24px 12px}
+.origin{border-right:1px solid var(--line);align-self:stretch}
+.origin h3,.formbody .origin h3:first-child,.formbody .decisionNote h3:first-child{margin:0}
+.origin h3{font-size:1.04rem}
+.origin .between{min-height:32px}
+.origin .between button,.choiceRow .paste{font-size:.82rem;min-height:31px;gap:4px;padding:3px 1px}
+.origin .instruction,.smallprint{color:#4d6663;font-size:.88rem;line-height:1.45}
+.origin .instruction{margin:3px 0 14px;max-width:51ch}
+.choices,.moreSources[open]{display:grid;gap:9px}
+.choiceRow{--tint:#edf9f4;--accent:#408b76;background:white;border-radius:12px;border:1.4px solid #d5e0dc;transition:border-color .15s,background .15s}
+.choiceRow.other{--tint:#eff5ff;--accent:#4474a6}
+.choiceRow.observation{--tint:#f5f1fc;--accent:#77579f}
+.choiceRow:has(:checked){background:var(--tint);border-color:var(--accent)}
+.choiceRow label{display:flex;align-items:flex-start;gap:11px;cursor:pointer;padding:12px 14px 0}
+.choiceRow input.basisCheck{margin-top:2px;accent-color:var(--accent);height:18px;width:18px;cursor:pointer}
+.choiceRow:has(:focus-visible){outline:3px solid #c2873b;outline-offset:2px}
+.choiceRow:has(label:hover){border-color:var(--accent)}
+.excerpt{display:block;color:var(--ink);font-size:.909rem;line-height:1.4}
+.excerpt b{font-size:.9rem;letter-spacing:-.012em}
+.verbatim{white-space:pre-wrap;display:block;margin-top:3px}
+.quoteFoot{display:flex;align-items:flex-end;justify-content:space-between;margin:6px 12px 10px 43px;gap:8px;font-size:.767rem;line-height:1.34;color:#506460}
+.quoteFoot button.paste{min-width:70px;flex-shrink:0;color:#255a50}
+button.paste .ico{width:15px;height:15px}
+.origin.brief .verbatim,.origin.brief .quoteFoot{display:none}
+.origin.brief .choiceRow label{padding:12px 14px}
+.origin details,.proof,.past{margin:9px 0 0}
+.origin .purposeDetail{margin:0}
+.origin details summary,.proof summary,.past summary{padding:10px 0;font-size:.881rem;gap:5px}
+.moreSources summary span{flex:1;text-align:right;font-size:.77rem}
+.origin .moreSources{border-top:none;margin-top:3px}
+.origin blockquote{margin-top:9px}
+.interpret{position:sticky;top:0;padding:19px 25px 24px}
+.interpret>.line{font-size:.92rem;font-weight:600;color:#194f45;letter-spacing:-.01em;gap:9px;margin-bottom:21px}
+.connect{display:inline-grid;place-items:center;width:34px;height:34px;flex:none;border-radius:11px;background:var(--pine);color:#abf3d9}
+.connect .ico{height:20px;width:20px}
+.commentBox label{font-weight:655;font-size:1rem;line-height:1.2;letter-spacing:-.02em}
+.commentBox #proposal{color:var(--green);font-size:.76rem;flex:none;font-weight:570}
+.commentBox .between{margin-bottom:8px;gap:7px;flex-wrap:wrap}
+.commentBox textarea{min-height:175px;max-height:46vh;line-height:1.55;border-color:#95b9ac;padding:14px 15px;field-sizing:content}
+.commentBox textarea:focus{border-color:var(--green)}
+.subAlert{background:#fff3dc;color:#704511;font-size:.873rem;line-height:1.46;padding:10px 12px;border-radius:10px;margin-top:10px}
+.readingGuide{border-radius:11px;background:#eef5f2;color:#23483f;margin:18px 0 12px;padding:14px 16px}
+.readingGuide span{display:flex;gap:7px;align-items:center;font-size:.85rem;font-weight:645;margin-bottom:4px;color:#085943}
+.readingGuide p{font-size:.933rem;line-height:1.45}
+.interpret .smallprint{font-size:.828rem}
+.formbody .references p{margin:9px 0}
+.proof .proofmeta{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.proofmeta small{font-size:.81rem}
+.proof .note{padding:12px 14px;background:white;border:1px solid var(--line);border-radius:10px}
+.proof .note .flowtext{font-size:.94rem;margin:5px 0 6px}
+.proof .note small{color:#4d6260}
+.proof .link{font-size:.86rem}
+.proofmeta button.link{flex-shrink:0}
+.decisionNote{padding:16px 18px 4px;background:#eff7f3;border-radius:12px;border:1px solid #d5ebe0}
+.decisionNote p{margin-top:8px}
+.decision .backStep{margin-right:auto}
+.decision .dialogactions .primary{max-width:100%}
+@media(min-width:721px) and (max-width:890px){
+ .origin,.interpret{padding:14px 16px}
+ .quoteFoot{margin-left:14px}
+ .comparison .dialogtop{padding:16px}
+ .interpret>.line{margin-bottom:10px}
+}
+@media(max-width:720px){
+ .taskTools{gap:4px}
+ .taskTools .compareBtn{font-size:.793rem;gap:5px;padding:9px 8px;min-height:40px}
+ .taskTools .compareBtn svg{height:16px;width:16px}
+ dialog.comparison{width:calc(100vw - 14px)}
+ .compareGrid{display:block;background:white}
+ .origin,.interpret{position:static;padding:11px 15px}
+ .origin{background:#f5f8f7;border:0;border-bottom:1px solid #d9e7e2;padding-bottom:0}
+ .origin h3{font-size:1rem}
+ .origin .instruction{font-size:.853rem;margin:1px 0 9px}
+ .origin details summary{font-size:.855rem;padding:9px 0;min-height:37px}
+ .origin.brief .choiceRow label{padding:10px 11px}
+ .choiceRow label{padding:10px 10px 0;gap:9px}
+ .choiceRow input.basisCheck{margin-top:1px}
+ .choices,.moreSources[open]{gap:6px}
+ .quoteFoot{margin:5px 10px 9px 37px}
+ .quoteFoot button.paste{min-height:37px}
+ .excerpt b{font-size:.875rem}
+ .interpret>.line{margin-bottom:11px;font-size:.882rem}
+ .connect{height:26px;width:26px;border-radius:8px}
+ .connect .ico{height:16px;width:16px}
+ .commentBox textarea{padding:11px 12px;min-height:130px;max-height:47dvh;line-height:1.43}
+ .readingGuide{margin:11px 0 9px;padding:11px 12px}
+ .readingGuide p{font-size:.9rem}
+ .decision .dialogactions button.ghost{display:none}
+ .decision .dialogactions button{font-size:.86rem}
+ .decision .dialogactions{flex-wrap:nowrap}
+ .decisionNote{padding:12px 14px 4px}
+}
+@media(max-width:425px){
+ .hd .between:has(.compareBtn){gap:4px}
+ .hd .between:has(.compareBtn) .badge{font-size:.77rem;padding:5px 8px}
+ .taskTools .compareBtn{letter-spacing:-.02em}
+ .hd .between:has(.compareBtn) .badge svg{display:none}
+ .taskTools .iconbtn{width:33px;padding:3px}
+}
+@media(max-width:369px){
+ .taskTools .compareBtn svg{display:none}
+ .taskTools .compareBtn{font-size:.755rem;max-width:137px;padding-inline:5px}
+ .commentBox label{font-size:.92rem}
+ .hd .between:has(.compareBtn) .badge{padding-inline:6px;font-size:.738rem}
+ .dialogactions .primary{font-size:.852rem}
+}
+@media(max-height:500px){
+ .interpret{position:static}
+ .commentBox textarea{min-height:94px}
+}
+
+.conversation{padding:13px 15px 7px;border-radius:12px;background:#edf5f2;margin-top:12px}
+.conversation h4{display:flex;gap:8px;align-items:center;font-size:.925rem;color:var(--green)}
+.conversation p{margin:8px 0 2px}
+.conversation button.link{font-size:.875rem}
+@media(max-width:720px){.origin.brief .instruction{min-height:2.9em}}
+@media(min-width:721px){.origin .instruction{min-height:2.9em}}
+</style>
+</head>
+<body>
+<a href="#main" class="skip">Gå til arbejdsområdet</a>
+<header><div class="wrap mast">
+ <div class="brand"><b class="brandicon" data-icon="Route"></b>innosocia<span>.</span><i></i><strong>Spor</strong></div>
+ <div class="phase"><span>VUM 2.0</span><i></i>Sagsoplysning</div>
+ <div class="tools">
+  <button id="undo" data-act="undo" title="Fortryd" aria-label="Fortryd" data-icon="Undo2"></button>
+  <button id="redo" data-act="redo" title="Gendan" aria-label="Gendan" data-icon="Redo2"></button>
+  <button data-act="hist" aria-label="Arbejdsspor" title="Arbejdsspor"><i data-icon="History"></i><span>Arbejdsspor</span></button>
+  <button data-act="menu" aria-label="Indstillinger og øvesager" title="Indstillinger og øvesager" data-icon="Ellipsis"></button>
+ </div>
+</div></header>
+<div id="bar"></div>
+<main id="main" class="wrap" tabindex="-1"></main>
+<footer class="wrap"><span><i data-icon="ShieldCheck"></i>Kun fiktive oplysninger. Indholdet forsvinder, når du genindlæser eller lukker siden.</span><button class="link" data-act="about">Om Spor 0.4 og VUM</button></footer>
+<dialog id="modal" aria-labelledby="modalHead"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>Åbn filen i en browser med JavaScript for at bruge Spor.</noscript>
+<script>'use strict';
+/* ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ */
+const icons={"Scale":"<path d=\"M12 3v18\"/><path d=\"m19 8 3 8a5 5 0 0 1-6 0zV7\"/><path d=\"M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1\"/><path d=\"m5 8 3 8a5 5 0 0 1-6 0zV7\"/><path d=\"M7 21h10\"/>","Clock3":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6h4\"/>","CircleCheck":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>","MessageSquareText":"<path d=\"M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z\"/><path d=\"M7 11h10\"/><path d=\"M7 15h6\"/><path d=\"M7 7h8\"/>","RefreshCcw":"<path d=\"M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/><path d=\"M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16\"/><path d=\"M16 16h5v5\"/>","CircleAlert":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\"/><line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\"/>","ReceiptText":"<path d=\"M13 16H8\"/><path d=\"M14 8H8\"/><path d=\"M16 12H8\"/><path d=\"M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z\"/>","MessagesSquare":"<path d=\"M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z\"/><path d=\"M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1\"/>","GitCompareArrows":"<circle cx=\"5\" cy=\"6\" r=\"3\"/><path d=\"M12 6h5a2 2 0 0 1 2 2v7\"/><path d=\"m15 9-3-3 3-3\"/><circle cx=\"19\" cy=\"18\" r=\"3\"/><path d=\"M12 18H7a2 2 0 0 1-2-2V9\"/><path d=\"m9 15 3 3-3 3\"/>","Unplug":"<path d=\"m19 5 3-3\"/><path d=\"m2 22 3-3\"/><path d=\"M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z\"/><path d=\"M7.5 13.5 10 11\"/><path d=\"M10.5 16.5 13 14\"/><path d=\"m12 6 6 6 2.3-2.3a2.4 2.4 0 0 0 0-3.4l-2.6-2.6a2.4 2.4 0 0 0-3.4 0Z\"/>","Brain":"<path d=\"M12 18V5\"/><path d=\"M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4\"/><path d=\"M17.598 6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5\"/><path d=\"M17.997 5.125a4 4 0 0 1 2.526 5.77\"/><path d=\"M18 18a4 4 0 0 0 2-7.464\"/><path d=\"M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517\"/><path d=\"M6 18a4 4 0 0 1-2-7.464\"/><path d=\"M6.003 5.125a4 4 0 0 0-2.526 5.77\"/>","Wallet":"<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\"/><path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\"/>","Users":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><path d=\"M16 3.128a4 4 0 0 1 0 7.744\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/>","Activity":"<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\"/>","Footprints":"<path d=\"M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z\"/><path d=\"M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z\"/><path d=\"M16 17h4\"/><path d=\"M4 13h4\"/>","Target":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>","Waypoints":"<path d=\"m10.586 5.414-5.172 5.172\"/><path d=\"m18.586 13.414-5.172 5.172\"/><path d=\"M6 12h12\"/><circle cx=\"12\" cy=\"20\" r=\"2\"/><circle cx=\"12\" cy=\"4\" r=\"2\"/><circle cx=\"20\" cy=\"12\" r=\"2\"/><circle cx=\"4\" cy=\"12\" r=\"2\"/>","Files":"<path d=\"M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8\"/><path d=\"M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z\"/><path d=\"M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1\"/>","LibraryBig":"<rect width=\"8\" height=\"18\" x=\"3\" y=\"3\" rx=\"1\"/><path d=\"M7 3v18\"/><path d=\"M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z\"/>","Pencil":"<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>","Copy":"<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>","ChevronRight":"<path d=\"m9 18 6-6-6-6\"/>","Plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","Eye":"<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","MessageCircle":"<path d=\"M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719\"/>","ChevronUp":"<path d=\"m18 15-6-6-6 6\"/>","ChevronDown":"<path d=\"m6 9 6 6 6-6\"/>","Link2":"<path d=\"M9 17H7A5 5 0 0 1 7 7h2\"/><path d=\"M15 7h2a5 5 0 1 1 0 10h-2\"/><line x1=\"8\" x2=\"16\" y1=\"12\" y2=\"12\"/>","Columns2":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M12 3v18\"/>","Ellipsis":"<circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"19\" cy=\"12\" r=\"1\"/><circle cx=\"5\" cy=\"12\" r=\"1\"/>","SquarePen":"<path d=\"M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7\"/><path d=\"M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z\"/>","FlaskConical":"<path d=\"M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2\"/><path d=\"M6.453 15h11.094\"/><path d=\"M8.5 2h7\"/>","History":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/><path d=\"M12 7v5l4 2\"/>","FileDiff":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M9 10h6\"/><path d=\"M12 13V7\"/><path d=\"M9 17h6\"/>","GitFork":"<circle cx=\"12\" cy=\"18\" r=\"3\"/><circle cx=\"6\" cy=\"6\" r=\"3\"/><circle cx=\"18\" cy=\"6\" r=\"3\"/><path d=\"M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9\"/><path d=\"M12 12v3\"/>","RotateCcw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","Check":"<path d=\"M20 6 9 17l-5-5\"/>","FileCheck2":"<path d=\"M10.5 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v6\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"m14 20 2 2 4-4\"/>","ListChecks":"<path d=\"M13 5h8\"/><path d=\"M13 12h8\"/><path d=\"M13 19h8\"/><path d=\"m3 17 2 2 4-4\"/><path d=\"m3 7 2 2 4-4\"/>","X":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","MinusCircle":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M8 12h8\"/>","FolderOpen":"<path d=\"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2\"/>","Info":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>","NotebookPen":"<path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\"/><path d=\"M2 6h4\"/><path d=\"M2 10h4\"/><path d=\"M2 14h4\"/><path d=\"M2 18h4\"/><path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\"/>","FilePlus2":"<path d=\"M11.35 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v5.35\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M14 19h6\"/><path d=\"M17 16v6\"/>","Redo2":"<path d=\"m15 14 5-5-5-5\"/><path d=\"M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13\"/>","CalendarClock":"<path d=\"M16 14v2.2l1.6 1\"/><path d=\"M16 2v4\"/><path d=\"M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5\"/><path d=\"M3 10h5\"/><path d=\"M8 2v4\"/><circle cx=\"16\" cy=\"16\" r=\"6\"/>","Trash2":"<path d=\"M10 11v6\"/><path d=\"M14 11v6\"/><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\"/><path d=\"M3 6h18\"/><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/>","Eraser":"<path d=\"M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21\"/><path d=\"m5.082 11.09 8.828 8.828\"/>","Gem":"<path d=\"M10.5 3 8 9l4 13 4-13-2.5-6\"/><path d=\"M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z\"/><path d=\"M2 9h20\"/>","TextSelect":"<path d=\"M14 21h1\"/><path d=\"M14 3h1\"/><path d=\"M19 3a2 2 0 0 1 2 2\"/><path d=\"M21 14v1\"/><path d=\"M21 19a2 2 0 0 1-2 2\"/><path d=\"M21 9v1\"/><path d=\"M3 14v1\"/><path d=\"M3 9v1\"/><path d=\"M5 21a2 2 0 0 1-2-2\"/><path d=\"M5 3a2 2 0 0 0-2 2\"/><path d=\"M7 12h10\"/><path d=\"M7 16h6\"/><path d=\"M7 8h8\"/><path d=\"M9 21h1\"/><path d=\"M9 3h1\"/>","CalendarPlus":"<path d=\"M16 19h6\"/><path d=\"M16 2v4\"/><path d=\"M19 16v6\"/><path d=\"M21 12.598V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8.5\"/><path d=\"M3 10h18\"/><path d=\"M8 2v4\"/>","TextQuote":"<path d=\"M17 5H3\"/><path d=\"M21 12H8\"/><path d=\"M21 19H8\"/><path d=\"M3 12v7\"/>","GitMerge":"<circle cx=\"18\" cy=\"18\" r=\"3\"/><circle cx=\"6\" cy=\"6\" r=\"3\"/><path d=\"M6 21V9a9 9 0 0 0 9 9\"/>","ScanEye":"<path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/><path d=\"M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0\"/>","ArrowLeft":"<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>","Route":"<circle cx=\"6\" cy=\"19\" r=\"3\"/><path d=\"M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15\"/><circle cx=\"18\" cy=\"5\" r=\"3\"/>","Undo2":"<path d=\"M9 14 4 9l5-5\"/><path d=\"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11\"/>","ShieldCheck":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>"};
+
+const CATEGORY_NAMES={F:'Funktioner og forhold',E:'Omgivelsesfaktorer',A:'Aktivitet og deltagelse'};
+const VUM_THEMES={
+ 'Fysiske funktioner':{category:'F',subs:['Hørelse','Stemme og tale','Syn','Bevægelse','Smerte og sansefunktioner']},
+ 'Mentale funktioner':{category:'F',subs:['Bevidsthedstilstand','Orienteringsevne','Igangsætning og motivation','Intellektuelle funktioner','Psykosociale funktioner','Hukommelse','Følelser og adfærd','Opmærksomhed og koncentrationsevne','Virkelighedsopfattelse','Organisering og planlægning','Problemløsning','Indsigt i egen situation']},
+ 'Sociale forhold':{category:'F',subs:['Familiesituation','Boligsituation','Økonomisk situation','Uddannelse og job','Interesser','Traumatiske oplevelser','Kriminalitet','Prostitution']},
+ 'Sundhedsforhold':{category:'F',subs:['Kost','Søvn','Døgnrytme','Motion','Tobak','Rusmidler','Fysisk helbred','Sundhedsfaglig behandling og træning']},
+ 'Omgivelser':{category:'E',subs:['Personer i netværk','Boligområde','Holdninger i omgivelserne']},
+ 'Relationer':{category:'A',subs:['Indgå i samspil og kontakt','Deltage i sociale fællesskaber og fritidsaktiviteter','Varetage relationer til netværk']},
+ 'Samfundsliv':{category:'A',subs:['Varetage uddannelse','Varetage beskæftigelse','Varetage økonomi','Varetage bolig','Håndtere post']},
+ 'Kommunikation':{category:'A',subs:['Forstå meddelelser','Fremstille meddelelser','Samtale','Anvende kommunikationsudstyr og -teknikker']},
+ 'Praktiske opgaver':{category:'A',subs:['Udvise hjælp og omsorg for andre','Passe ejendele','Købe ind','Lave mad','Gøre rent','Vaske tøj']},
+ 'Egenomsorg':{category:'A',subs:['Klæde sig af og på','Vaske sig','Pleje sin krop','Spise','Drikke','Gå på toilettet','Varetage sin seksualitet','Dyrke interesse','Varetage egen sundhed']},
+ 'Mobilitet':{category:'A',subs:['Gå og bevæge sig','Ændre og opretholde kropsstilling','Bære, flytte og håndtere genstande','Færdes med transportmidler']}
+};
+const fields={citizen:'Oplysninger fra borgeren',other:'Oplysninger fra andre',observation:'Sagsbehandlers bemærkninger · egen observation'};
+const original={name:'Amina',purpose:'Hvilke trin klarer Amina selv, når hun læser post og betaler regninger? Hvornår får hun hjælp?',wishes:'Jeg vil gerne selv kunne betale mine regninger uden at være så afhængig af min søster.',sources:[
+{id:'s1',type:'citizen',ref:'Fiktiv samtale med Amina · 4. april',text:'Jeg finder regningerne på telefonen. Min søster hjælper mig med at gennemføre betalingen.',hint:['Samfundsliv','Varetage økonomi']},
+{id:'s2',type:'citizen',ref:'Fiktiv samtale med Amina · 4. april',text:'Jeg mister overblikket, når jeg skal holde styr på flere ting på én gang.',hint:['Mentale funktioner','Organisering og planlægning']},
+{id:'s3',type:'citizen',ref:'Fiktiv samtale med Amina · 4. april',text:'Min søster sidder nogle gange ved siden af mig. Andre gange betaler hun regningen for mig.',hint:['Omgivelser','Personer i netværk']},
+{id:'s4',type:'other',ref:'Fiktiv telefonsamtale med søster · 5. april',text:'Ved de seneste to betalinger loggede jeg ind og gennemførte betalingen. Amina fandt regningerne.',hint:['Samfundsliv','Varetage økonomi']}
+],placements:[],notes:{},excluded:[],relations:[]};
+const clone=x=>JSON.parse(JSON.stringify(x));
+const keyOf=(theme,sub)=>JSON.stringify([theme,sub||'']);
+function footprint(st,k){return JSON.stringify(st.placements.filter(p=>p.key===k).map(p=>p.id).sort())}
+function relationStamp(st,a,b,extra=[]){return JSON.stringify([st.purpose,st.wishes,...[a,b,...extra].map(key=>footprint(st,key))])}
+function staleRelation(st,r){return r.stamp!==relationStamp(st,r.a,r.b,r.extra)}
+function staleNote(st,k){let n=st.notes[k];if(!n)return false;return n.purpose!==st.purpose||n.wishes!==st.wishes||JSON.stringify(n.ids)!==JSON.stringify(st.placements.filter(p=>p.key===k).map(p=>p.id).sort())}
+function groups(st){const result=new Map();for(const item of st.placements){if(!result.has(item.key))result.set(item.key,{theme:item.theme,sub:item.sub,key:item.key,items:[]});result.get(item.key).items.push({p:item,s:st.sources.find(s=>s.id===item.id)})}return [...result.values()].sort((a,b)=>['F','E','A'].indexOf(VUM_THEMES[a.theme].category)-['F','E','A'].indexOf(VUM_THEMES[b.theme].category))}
+function basicUpdate(st,a){let n=clone(st);
+ if(a.kind==='add'){if(n.sources.some(x=>x.id===a.source.id))throw Error('Kilde findes');n.sources.push(a.source)}
+ else if(a.kind==='place'){if(!n.sources.some(s=>s.id===a.id)||!VUM_THEMES[a.theme]||(a.sub&&!VUM_THEMES[a.theme].subs.includes(a.sub)))throw Error('Ugyldig placering');if(n.placements.some(p=>p.id===a.id&&p.key===keyOf(a.theme,a.sub)))return n;n.excluded=n.excluded.filter(x=>x!==a.id);n.placements.push({id:a.id,theme:a.theme,sub:a.sub,key:keyOf(a.theme,a.sub)})}
+ else if(a.kind==='remove'){n.placements=n.placements.filter(p=>!(p.id===a.id&&p.key===a.key))}
+ else if(a.kind==='exclude'){if(n.placements.some(p=>p.id===a.id))throw Error('Fjern placering før fravalg');if(!n.excluded.includes(a.id))n.excluded.push(a.id)}
+ else if(a.kind==='restore'){n.excluded=n.excluded.filter(x=>x!==a.id)}
+ else if(a.kind==='note'){const ids=n.placements.filter(p=>p.key===a.key).map(p=>p.id);if(!a.text.trim()||!ids.length)throw Error('Notat kræver kildegrundlag');n.notes[a.key]={text:a.text,ids:[...ids].sort(),purpose:n.purpose,wishes:n.wishes}}
+ else if(a.kind==='purpose'){n.purpose=a.purpose;n.wishes=a.wishes}
+
+ else throw Error('Ukendt handling');return n}
+
+const topic = {a:keyOf('Mentale funktioner','Organisering og planlægning'),b:keyOf('Samfundsliv','Varetage økonomi'),c:keyOf('Omgivelser','Personer i netværk')};
+const examples = [
+ {id:'pay',title:'Betaling trin for trin',question:'Hvilke trin klarer Amina selv?',type:'hypothesis',a:topic.a,b:topic.b,
+ meaning:'Amina finder selv regningen. Søsteren har betalt de sidste to. Vi mangler at afklare, om Amina mister overblikket undervejs.',
+ action:'Lad Amina vise, hvordan hun betaler en øveregning. Læg mærke til, hvad hun gør selv, og om hun beder om hjælp.'},
+ {id:'help',title:'Søsterens rolle',question:'Hvornår tager søsteren over?',type:'support',a:topic.c,b:topic.b,
+ meaning:'Nogle gange sidder søsteren ved siden af Amina. Ved de to seneste betalinger overtog søsteren. Hvad var forskellen på de situationer?',
+ action:'Bed Amina fortælle om en gang, hvor søsteren sad ved siden af, og en gang, hvor hun overtog betalingen. Hvad gjorde de hver især?'}
+];
+const demos = {
+ pay:[
+  {name:'Amina går i stå ved sidste trin',type:'observation',ref:'Øveregning med Amina · 8. april',to:topic.b,
+   text:'Du fandt selv beløbet og datoen på øveregningen og skrev dem ind. Ved knappen »Godkend« stoppede du og spurgte, om pengene ville blive trukket med det samme.',
+   note:'Du holdt selv styr på beløb og dato i øvelsen. Du standsede, da du skulle godkende. Det kan handle om, hvad der sker ved godkendelsen. Øvelsen viser ikke, om du mister overblikket hjemme.',
+   next:'Spørg Amina, hvad hun tænkte, lige før hun standsede. Lad hende beskrive, hvad der skete ved den sidste regning derhjemme.'},
+  {name:'Amina gennemfører øvelsen selv',type:'observation',ref:'Øveregning med Amina · 8. april',to:topic.b,
+   text:'Du fandt beløb og dato, udfyldte felterne og godkendte øvebetalingen uden mundtlig hjælp. Du brugte din egen huskeliste.',
+   note:'Med din huskeliste gennemførte du øvelsen selv. Du havde styr på rækkefølgen i den situation. Vi ved stadig ikke, hvordan du kommer i gang med en regning derhjemme.',
+   next:'Gennemgå den sidst modtagne regning mundtligt med Amina. Afklar, hvordan hun opdagede den, kom i gang og huskede fristen.'}
+ ],
+ help:[
+  {name:'Amina fortæller om to situationer',type:'citizen',ref:'Samtale med Amina · 9. april',to:topic.c,
+   text:'Når vi har god tid, beder jeg min søster læse datoen op. Så taster jeg selv. Sidst havde hun travlt og betalte den for mig.',
+   note:'Du fortæller, at du selv taster, når din søster læser datoen op. Sidste gang overtog hun, fordi hun havde travlt. At hun overtog, fortæller derfor ikke i sig selv, hvad du kunne have gjort selv.',
+   next:'Spørg Amina, hvordan hun finder og kontrollerer datoen, når søsteren ikke er der.'}
+ ]
+};
+const relationTypes={hypothesis:'Mulig sammenhæng',support:'Betydning af støtte',contrast:'Forskellige oplysninger'};
+const roles={citizen:'Borgerens udsagn',other:'Anden kilde',observation:'Egen observation'};
+const category=k=>VUM_THEMES[JSON.parse(k)[0]].category;
+const keyName=k=>JSON.parse(k)[1]||JSON.parse(k)[0];
+const themeName=k=>JSON.parse(k)[0];
+const keyPath=k=>JSON.parse(k).filter(Boolean).join(' · ');
+const sourceBy=(st,id)=>st.sources.find(s=>s.id===id);
+const relBy=(st,id)=>st.relations.find(r=>r.id===id);
+const atKey=(st,key)=>st.placements.filter(p=>p.key===key).map(p=>sourceBy(st,p.id));
+const hasBoth=(st,r)=>[r.a,r.b].every(k=>atKey(st,k).length);
+const placed=(id,key)=>({kind:'place',id,theme:themeName(key),sub:JSON.parse(key)[1]});
+const last=r=>r.rounds.at(-1);
+const pending=r=>!!last(r)&&!last(r).done;
+const allKeys=r=>[r.a,r.b,...(r.extra||[])];
+const current=(st,r)=>relationStamp(st,r.a,r.b,r.extra);
+function choicesFor(st,r){
+ const direct=[r.a,r.b],first=direct.flatMap(key=>atKey(st,key)),others=st.placements.map(p=>sourceBy(st,p.id));
+ return [...new Map([...first,...others].map(item=>[item.id,item])).values()];
+}
+function recordBasis(st,r,ids){
+ const available=choicesFor(st,r);
+ const genuine=new Set(available.map(s=>s.id));
+ const chosen=[...new Set(ids)];
+ req(chosen.length&&chosen.every(id=>genuine.has(id)),'Vælg mindst én oplysning, som stadig står i udredningen.');
+ const used=chosen.map(id=>{
+  const loc=st.placements.filter(p=>p.id===id).map(p=>p.key);
+  const primary=loc.filter(key=>key===r.a||key===r.b);
+  return {id,keys:primary.length?primary:loc};
+ });
+ req(used.some(u=>u.keys.some(k=>k===r.a||k===r.b)),'Brug en oplysning fra mindst ét af afklaringens egne felter.');
+ return {used,extra:[...new Set(used.flatMap(item=>item.keys).filter(key=>key!==r.a&&key!==r.b))].sort()};
+}
+function proofText(st,note){
+ if(!note?.used?.length)return '';
+ return ['Oplysninger bag bemærkningen',...note.used.map(({id,keys})=>{
+  const s=sourceBy(st,id);
+  return roles[s.type]+' · '+s.ref+'\n'+keys.map(keyPath).join(' / ')+'\n'+s.text;
+ })].join('\n\n');
+}
+function noteWithBasis(st,r){
+ const note=latestNote(r);
+ if(!note||pending(r)||r.changedSince||note.after!==current(st,r)||!note.used?.length)return '';
+ return ['Sagsbehandlers bemærkning',keyPath(note.field),note.note,'',proofText(st,note)].join('\n');
+}
+
+function stage(st,r){
+ if(!hasBoth(st,r))return 'missing';
+ if(pending(r))return 'assess';
+ if(staleRelation(st,r))return 'review';
+ return r.closed?'closed':r.action?'ready':'weigh';
+}
+const stages={weigh:'Åbent spørgsmål',missing:'Mangler kilde',assess:'Vurdér resultat',review:'Ændret grundlag',ready:'Planlagt',closed:'Afsluttet'};
+const distinctSources=st=>new Set(st.sources.map(s=>JSON.stringify([s.type,s.ref.trim().toLocaleLowerCase('da-DK')]))).size;
+const activeTasks=st=>st.relations.filter(r=>stage(st,r)!=='closed');
+function changed(st,r,stamp=r.stamp){
+ const [purpose,wishes,...sets]=JSON.parse(stamp);
+ const delta={purpose:purpose!==st.purpose,wishes:wishes!==st.wishes,added:[],removed:[],priorPurpose:purpose,priorWish:wishes};
+ allKeys(r).forEach((key,i)=>{
+   const prev=JSON.parse(sets[i]||'[]'),now=JSON.parse(footprint(st,key));
+   for(const id of now)if(!prev.includes(id))delta.added.push({key,id});
+   for(const id of prev)if(!now.includes(id))delta.removed.push({key,id});
+ });
+ return delta;
+}
+const req=(ok,msg='Udfyld de markerede felter.')=>{if(!ok)throw Error(msg)};
+function update(st,a){
+ if(a.kind==='batch')return a.steps.reduce(update,st);
+ if(a.kind==='setup')return createCase(a.mode,a.name,a.purpose,a.wishes);
+ if(!['relation','removeRelation','result','consider','attempt','retain','reopen'].includes(a.kind)){
+   if(a.kind==='add')req(roles[a.source.type]&&a.source.text.trim()&&a.source.ref.trim());
+   return basicUpdate(st,a);
+ }
+ let n=clone(st);
+ if(a.kind==='relation'){
+   let old=relBy(n,a.id);
+   req(!old||(!pending(old)&&a.a===old.a&&a.b===old.b),'Afslut først dit resultat.');
+   req(a.a!==a.b&&hasBoth(n,a)&&typeof a.action==='string'&&a.question.trim()&&a.title.trim()&&relationTypes[a.type]);
+   req(!n.relations.some(x=>x.id!==a.id&&[x.a,x.b].includes(a.a)&&[x.a,x.b].includes(a.b)),'De to felter er allerede forbundet. Åbn den eksisterende afklaring.');
+   const r={id:a.id,a:a.a,b:a.b,type:a.type,title:a.title,question:a.question,meaning:a.meaning,action:a.action.trim(),extra:old?.extra||[],stamp:current(n,old||a),rounds:old?.rounds||[],closed:false};
+   if(old){r.changedSince=old.changedSince||old.question!==a.question||old.meaning!==a.meaning||old.type!==a.type;n.relations[n.relations.indexOf(old)]=r}
+   else n.relations.push(r);
+   return n;
+ }
+ let r=relBy(n,a.id);req(r,'Vælg en afklaring.');
+ if(a.kind==='removeRelation'){n.relations=n.relations.filter(z=>z.id!==r.id);return n}
+ req(hasBoth(n,r),'Giv begge felter et kildegrundlag først.');
+ const status=stage(n,r);
+ const before={action:r.action,question:r.question,meaning:r.meaning,basis:r.stamp,oldKeys:allKeys(r)};
+ if(a.kind==='reopen'){
+    req(status==='closed'&&a.action.trim());r.action=a.action;r.closed=false;return n;
+ }
+ if(a.kind==='result'){
+   req(status==='ready'&&[r.a,r.b].includes(a.to),'Kontrollér opgavens grundlag.');
+   n=update(n,{kind:'add',source:a.source});
+   n=update(n,placed(a.source.id,a.to));r=relBy(n,a.id);
+   r.rounds.push({...before,kind:'result',sid:a.source.id,to:a.to,entered:current(n,r),demo:a.demo,done:false});
+   return n;
+ }
+ if(a.kind==='attempt'){
+   req(status==='ready'&&a.reason.trim()&&a.ref.trim()&&(a.closed||a.next.trim()));
+   r.rounds.push({...before,kind:'attempt',reason:a.reason,ref:a.ref,closed:a.closed,next:a.closed?'':a.next,done:true,after:current(n,r)});
+   r.action=a.closed?'':a.next;r.closed=a.closed;return n;
+ }
+ if(a.kind==='retain'){
+   req(status==='review'&&!r.closed&&r.action);
+   r.rounds.push({...before,kind:'retain',done:true,next:r.action,after:current(n,r)});
+   r.stamp=current(n,r);return n;
+ }
+ if(a.kind==='consider'){
+   req(a.note.trim()&&(a.closed||a.next.trim())&&[r.a,r.b].includes(a.to));
+   const checked=a.ids||[];
+   const basis=recordBasis(n,r,checked);
+   if(pending(r))req(atKey(n,last(r).to).some(s=>s.id===last(r).sid),'Placér resultatet igen, før du tager stilling.');
+   const round=pending(r)?last(r):{...before,kind:status==='review'?'review':latestNote(r)?'revision':'existing'};
+   if(!pending(r))r.rounds.push(round);
+   r.extra=basis.extra;
+   Object.assign(round,{note:a.note,field:a.to,used:basis.used,done:true,after:current(n,r),next:a.closed?'':a.next,closed:a.closed});
+   r.stamp=round.after;r.closed=a.closed;r.action=round.next;r.changedSince=false;return n;
+ }
+ throw Error('Ukendt handling');
+}
+function createCase(mode='demo',name='',purpose='',wishes=''){
+ let s=clone(original);s.mode=mode;
+ if(mode==='blank')return {...s,sources:[],name,purpose,wishes};
+ if(mode==='raw')return s;
+ for(const v of s.sources)s=update(s,placed(v.id,keyOf(...v.hint)));
+ for(const rel of examples)s=update(s,{kind:'relation',...rel});
+ return s;
+}
+function latestNote(r){return [...r.rounds].reverse().find(x=>x.note&&x.done)}
+function annotations(st,key){
+ return st.relations.flatMap(r=>{
+   const note=latestNote(r);
+   if(!note||note.field!==key)return [];
+   return [{r,note,old:r.changedSince||note.after!==current(st,r)||pending(r)}];
+ });
+}
+function copyGroup(st,g){
+ const out=[CATEGORY_NAMES[category(g.key)]+' / '+keyPath(g.key)];
+ for(const role of Object.keys(roles)){
+   const list=g.items.map(i=>i.s).filter(s=>s.type===role);
+   if(list.length)out.push([fields[role],...list.map(s=>s.ref+'\n'+s.text)].join('\n'));
+ }
+ const remarks=annotations(st,g.key).filter(v=>!v.old).map(v=>v.note.note);
+ if(st.notes[g.key]&&!staleNote(st,g.key))remarks.unshift(st.notes[g.key].text);
+ if(remarks.length)out.push(['Sagsbehandlers bemærkninger · analyse',...remarks].join('\n'));
+ return out.join('\n\n');
+}
+function output(st){
+ return ['Formål med udredningen\n'+st.purpose,st.wishes?'Dit ønske\n'+st.wishes:'',...groups(st).map(g=>copyGroup(st,g))].filter(Boolean).join('\n\n');
+}
+function planText(st){return st.relations.filter(r=>stage(st,r)==='ready').map(r=>r.question+'\n'+r.action).join('\n\n')}
+function workText(st,r){
+ if(!['ready','closed'].includes(stage(st,r)))return '';
+ const v=latestNote(r);
+ return ['Arbejdsnotat · '+r.title,r.question,r.meaning?'Udgangspunkt\n'+r.meaning:'',...(v?.used?.length&&!r.changedSince&&v.after===current(st,r)?[proofText(st,v)]:[r.a,r.b].map(k=>[keyPath(k),...atKey(st,k).map(s=>s.ref+'\n'+s.text)].join('\n'))),
+ v&&!r.changedSince&&v.after===current(st,r)?'Faglig bemærkning\n'+v.note:'',r.closed?'Spørgsmålet er afsluttet.':'Næste handling\n'+r.action].filter(Boolean).join('\n\n');
+}
+const initial=createCase();
+let state=clone(initial),actions=[],cursor=0;
+function push(a){
+ const next=update(state,a);
+ if(JSON.stringify(next)===JSON.stringify(state))return false;
+ actions=actions.slice(0,cursor);actions.push(clone(a));cursor++;state=next;return true;
+}
+function travel(i){req(i>=0&&i<=actions.length);state=actions.slice(0,i).reduce(update,clone(initial));cursor=i}
+
+
+// Skriveforslagene findes kun til de kendte, fiktive situationer.
+function matchingCase(st,r){
+ const originalTask=examples.find(x=>x.id===r.id);
+ return st.mode==='demo'&&st.name===original.name&&st.wishes===original.wishes&&st.purpose===original.purpose&&
+  !!originalTask&&['a','b','question','type','meaning'].every(k=>r[k]===originalTask[k])&&
+  original.sources.every(s=>{const found=sourceBy(st,s.id);return found&&['type','ref','text'].every(k=>s[k]===found[k])&&st.placements.some(p=>p.id===s.id&&p.key===keyOf(...s.hint))});
+}
+function suggestedIds(st,r){
+ const available=choicesFor(st,r).map(s=>s.id);
+ if(pending(r))return [last(r).sid].filter(id=>available.includes(id));
+ const old=latestNote(r);
+ if(old)return old.used.map(u=>u.id).filter(id=>available.includes(id));
+ if(matchingCase(st,r)&&!staleRelation(st,r)&&st.sources.length===4)return [r.id==='help'?'s3':'s1','s4'];
+ return [];
+}
+function promptFor(st,r,ids){
+ const selected=ids.map(id=>sourceBy(st,id)),who=t=>selected.some(s=>s.type===t);
+ if(!ids.length)return 'Vælg en oplysning fra et af de to felter. Se også efter det, der kan ændre din første forklaring.';
+ if(!who('citizen')&&who('other'))return 'Hvad har andre selv set eller gjort? Hvad ved vi om borgerens egen oplevelse?';
+ if(who('observation'))return 'Hvad så du i netop denne situation? Overvej, om vilkårene var anderledes end i hverdagen.';
+ if(who('other')&&who('citizen'))return 'Beskriver de den samme situation? Skriv, hvor de er enige, og hvad hver især tilføjer.';
+ if(r.type==='support')return 'Hvad gør borgeren selv, og hvad gør den anden? Beskriv, hvordan hjælpen varierer fra gang til gang.';
+ if(r.type==='contrast')return 'Undersøg, om tidspunkt, omgivelser eller hjælp kan forklare forskellen på beskrivelserne.';
+ if([r.a,r.b].some(k=>category(k)==='A')&&[r.a,r.b].some(k=>category(k)==='F'))return 'Er der et konkret eksempel på, hvordan forholdet påvirker det, borgeren gør i hverdagen?';
+ return 'Hvad siger borgeren om en konkret situation? Angiv, hvad der stadig er usikkert.';
+}
+function basisIdea(st,r,ids){
+ const generic={note:'',cue:promptFor(st,r,ids),next:''};
+ if(!ids.length||!matchingCase(st,r))return generic;
+ const q=last(r);
+ if(pending(r)){
+   const sample=q.demo!=null?demos[r.id]?.[q.demo]:null,entry=sourceBy(st,q.sid);
+   if(sample&&q.to===sample.to&&q.entered===current(st,r)&&ids.includes(q.sid)&&['ref','type','text'].every(k=>sample[k]===entry[k])&&ids.every(id=>id===q.sid||original.sources.some(s=>s.id===id))){
+     const context=[];
+     if(ids.includes('s1'))context.push('Du fortæller, at du selv finder regningerne på telefonen.');
+     if(ids.includes('s4'))context.push('Ifølge din søster loggede hun ind og betalte de to seneste regninger, efter at du havde fundet dem.');
+     if(ids.includes('s3'))context.push('Du beskriver, at din søster nogle gange sidder ved siden af dig og andre gange overtager betalingen.');
+     if(ids.includes('s2'))context.push('Du fortæller, at du mister overblikket, når du skal holde styr på flere ting på én gang.');
+     return {note:[...context,sample.note].join(' '),next:sample.next,cue:r.id==='help'?'Hvor meget betyder det for betalingen, om søsteren har tid?':ids.includes('s4')?'Sammenlign søsterens fortælling med øvelsen. Havde Amina samme mulighed for at prøve selv?':'Sammenlign øvelsen med en rigtig betaling. Hvad er på spil derhjemme?'};
+   }
+   return generic;
+ }
+ if(st.sources.length!==4||staleRelation(st,r)||ids.some(id=>!original.sources.some(s=>s.id===id)))return generic;
+ const [phone,overview,roles,paid]=['s1','s2','s3','s4'].map(id=>ids.includes(id));
+ const lines=[];
+ if(phone&&paid)lines.push('Du og din søster fortæller begge, at du selv finder regningerne. Ifølge din søster loggede hun ind og betalte de to seneste.');
+ else if(phone)lines.push('Du fortæller, at du selv finder regningerne på telefonen og får hjælp af din søster til at betale dem.');
+ else if(paid)lines.push('Din søster fortæller, at du fandt de to seneste regninger, og at hun loggede ind og betalte dem.');
+ if(roles)lines.push(phone&&!paid?'Nogle gange sidder hun ved siden af dig. Andre gange betaler hun for dig.':'Du fortæller, at din søster nogle gange sidder ved siden af dig og andre gange betaler for dig.');
+ if(overview)lines.push((phone||roles?'Du fortæller også, at du':'Du fortæller, at du')+' mister overblikket, når du skal holde styr på flere ting på én gang. Vi ved endnu ikke, om det også sker, når du betaler en regning.');
+ else if(roles)lines.push('Vi ved endnu ikke, hvad der får hjælpen til at skifte fra gang til gang.');
+ else if(paid)lines.push('Vi ved endnu ikke, hvilke dele af betalingen du selv kunne have klaret.');
+ else if(phone)lines.push('Det er stadig uklart, hvem af jer der gør hvad under selve betalingen.');
+ const cue=overview?'Amina beskriver flere ting på én gang. Giver hun også et eksempel fra en betaling?':
+  roles?'Læg mærke til forskellen på at sidde ved siden af og at overtage betalingen.':
+  paid&&phone?'De er enige om, hvem der finder regningen. Kun søsteren beskriver de to seneste betalinger.':
+  paid?'Søsteren betalte. Fik Amina selv mulighed for at prøve?':
+  'Amina bruger ordet »hjælper«. Hvilke handlinger dækker det over?';
+ const ask=overview?'Du har fortalt, at du kan miste overblikket, når der sker flere ting på én gang. Hvordan var det, sidst du skulle betale en regning?':
+ roles?'Kan du huske en gang, hvor din søster sad ved siden af dig, og en gang, hvor hun betalte? Hvad var forskelligt de to gange?':
+ paid?'Tænk på den sidste regning. Hvad skete der, fra du fandt den, til din søster betalte?':
+ 'Du siger, at din søster hjælper dig. Hvad gjorde du, og hvad gjorde hun, sidst I betalte en regning?';
+ return {note:lines.join(' '),cue,next:'Spørg Amina\n»'+ask+'«'};
+}
+function wordingCue(value){
+ if(/\b(?:aldrig|altid|hver gang)\b/i.test(value))return 'Hvor mange situationer dækker kilderne? Angiv fx »ved de to seneste betalinger«, hvis det er det, du ved.';
+ if(/\b(?:du (?:kan|kunne) ikke|du er ude af stand til|du magter ikke)\b/i.test(value))return 'Hvad bygger du det på? Hvis en anden overtog opgaven, så beskriv, hvad hver især gjorde.';
+ if(/\b(?:skyldes|forårsaget af|årsagen er)\b/i.test(value))return 'Hvad bygger årsagen på? Beskriv også en anden mulig forklaring, hvis den har betydning her.';
+ if(/\bdu har brug for\b/i.test(value))return 'Hvad er borgerens eget ønske, og hvad er din vurdering? Sørg for, at læseren kan se forskel.';
+ return '';
+}
+function insertedText(s){
+ return (s.type==='citizen'?'Dine ord · ':s.type==='other'?'Oplysning fra ':'Min observation · ')+s.ref+'\n'+s.text;
+}
+function countBasis(st,ids){
+ const n=distinctSources({sources:ids.map(id=>sourceBy(st,id))});
+ return ids.length+' '+(ids.length===1?'oplysning':'oplysninger')+' fra '+n+' '+(n===1?'kilde':'kilder');
+}
+
+let page='afklar',chosen='pay',expanded='',counter=1,highlight='',focusKey='',focusSource='',tipTimer;
+const $=id=>document.getElementById(id);
+const main=$('main'),modal=$('modal');
+const uid=prefix=>prefix+'-'+counter++;
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const keyData=v=>encodeURIComponent(v);
+const ic=(name,extra='')=>`<svg aria-hidden="true" focusable="false" class="ico ${extra}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">${icons[name]||icons.Info}</svg>`;
+const act=(kind,arg='')=>`data-act="${kind}" data-val="${esc(arg)}"`;
+const btn=(label,kind,icon='',cls='',arg='',disabled=false)=>`<button type="button" class="${cls}" ${act(kind,arg)} ${disabled?'disabled':''}>${icon?ic(icon):''}${esc(label)}</button>`;
+const mini=(label,kind,icon,arg='',disabled=false)=>`<button type="button" class="iconbtn" title="${esc(label)}" aria-label="${esc(label)}" ${act(kind,arg)} ${disabled?'disabled':''}>${ic(icon)}</button>`;
+const words=(n,s,p)=>n+' '+(n===1?s:p);
+const textBlock=(value,tag='p',cls='')=>`<${tag} class="flowtext ${cls}">${esc(value)}</${tag}>`;
+const opt=(value,name,selected=false)=>`<option value="${esc(value)}" ${selected?'selected':''}>${esc(name)}</option>`;
+const src=id=>sourceBy(state,id);
+const rel=id=>relBy(state,id);
+const dest=id=>state.placements.filter(p=>p.id===id);
+const liveGroups=()=>groups(state);
+const stageIcon={weigh:'Scale',ready:'Clock3',closed:'CircleCheck',assess:'MessageSquareText',review:'RefreshCcw',missing:'CircleAlert'};
+const taskIcon=r=>r.id==='pay'?'ReceiptText':r.type==='support'?'MessagesSquare':r.type==='contrast'?'GitCompareArrows':'Unplug';
+const fieldIcon=k=>k===topic.a?'Brain':k===topic.b?'Wallet':k===topic.c?'Users':({F:'Activity',A:'Footprints',E:'Users'})[category(k)];
+const statusOf=r=>stage(state,r);
+const mark=r=>`<span class="badge ${statusOf(r)}">${ic(stageIcon[statusOf(r)])}${stages[statusOf(r)]}</span>`;
+const listCount=()=>state.sources.filter(s=>!dest(s.id).length&&!state.excluded.includes(s.id)).length;
+const changedNotes=()=>liveGroups().reduce((num,g)=>num+Number(staleNote(state,g.key))+annotations(state,g.key).filter(v=>v.old).length,0);
+function tip(t){clearTimeout(tipTimer);$('toast').textContent=t;tipTimer=setTimeout(()=>$('toast').textContent='',3800)}
+function active(){return rel(chosen)||state.relations[0]}
+function clean(){expanded='';focusKey='';focusSource='';highlight=''}
+function move(node,center=false){
+ if(!node)return;
+ node.setAttribute('tabindex','-1');node.focus({preventScroll:true});
+ node.scrollIntoView({block:center?'center':'start',behavior:'instant'});
+}
+function go(where,arg='',markId=''){
+ clean();page=where;
+ if(page==='afklar'&&arg)chosen=arg;
+ if(page==='kilder')focusSource=arg;
+ if(page==='udred'){focusKey=arg;highlight=markId}
+ render();
+ if(focusKey||focusSource){
+   const hit=highlight&&main.querySelector('.chosenEvidence');
+   move(hit||document.getElementById(focusKey?'g-'+keyData(focusKey):'s-'+focusSource),!!hit);
+ }
+ else {window.scrollTo(0,0);main.focus({preventScroll:true})}
+}
+function setAction(a,msg,view=page,arg='',highlightId=''){
+ const saved=push(a);if(modal.open)modal.close();go(view,arg,highlightId);
+ if(msg)tip(saved?msg:'Du har ikke ændret noget.');
+}
+function jump(i){
+ const previous=cursor;
+ travel(i);
+ modal.close();let change=actions[i<previous?i:i-1];let id=change?.id;
+ if(change?.kind==='setup')chosen=state.relations[0]?.id||'';
+ go(change?.kind==='setup'?(state.mode==='demo'?'afklar':'kilder'):rel(id)?'afklar':page,rel(id)?id:'');
+ tip(i<previous?'Ændring fortrudt.':'Ændring gendannet.');
+}
+function render(){
+ if(!rel(chosen))chosen=state.relations[0]?.id||'';
+ $('undo').disabled=!cursor;$('redo').disabled=cursor===actions.length;
+ const remaining=activeTasks(state).length;
+ $('bar').innerHTML=`<div class="wrap casebar">
+  <div class="profile"><div class="avatar" aria-hidden="true">${esc(state.name.substring(0,1).toUpperCase())}</div><div><div class="user">${esc(state.name)}</div><small>Fiktiv sag<span class="smallPhase"> · Sagsoplysning</span></small></div>${btn('Formål','purpose','Target','small mobileOnly focuscase')}</div>
+  <nav class="tabs" aria-label="Sagens arbejdsområder">${[['afklar','Afklaringer','Waypoints',remaining],['udred','Udredning','Files',null],['kilder','Kilder','LibraryBig',distinctSources(state)]].map(([k,label,i,n])=>`<button ${act('tab',k)} ${page===k?'aria-current="page"':''}>${ic(i)}${label}${n==null?'':`<span class="num">${n}</span>`}</button>`).join('')}</nav>
+ </div>`;
+ main.innerHTML=page==='afklar'?tasksView():page==='udred'?draftView():sourceView();
+}
+function caseInfo(){return `<section class="intro desktopOnly"><div class="between"><h3>Formål med udredningen</h3>${mini('Redigér formål og ønske','purpose','Pencil')}</div>${textBlock(state.purpose)}${state.wishes?`<h3>${state.mode==='blank'?'Borgerens ønske':'Aminas ønske'}</h3>${textBlock('”'+state.wishes+'”','blockquote')}`:''}</section>`}
+function taskNav(){
+ const items=state.relations;
+ const plans=planText(state);
+ return `<aside class="aside">
+  <div class="panel sidebox desktopOnly"><div class="between asidehead"><h2>Dine opgaver</h2>${mini('Kopiér planlagte handlinger','plan','Copy','',!plans)}</div>
+  <nav class="tasklist" aria-label="Aktiv afklaring">${items.map(r=>{
+    const s=statusOf(r);return `<button type="button" class="task ${chosen===r.id?'active':''}" ${chosen===r.id?'aria-current="true"':''} ${act('task',r.id)}>
+      <span class="taskicon">${ic(taskIcon(r))}</span><span class="label">${esc(r.title)}<small class="${s==='missing'||s==='review'?'attn':''}">${ic(stageIcon[s])}${stages[s]}</small></span>${chosen===r.id?ic('ChevronRight','end'):''}</button>`}).join('')}</nav>
+  <div class="side-actions">${btn('Ny afklaring','newrel','Plus','ghost')}</div></div>
+  ${caseInfo()}
+  <div class="mobileOnly mobilePicker"><select aria-label="Vælg afklaring" id="switchtask">${items.map(r=>opt(r.id,r.title+' · '+stages[statusOf(r)],r.id===chosen)).join('')}</select>${mini('Ny afklaring','newrel','Plus')}</div>
+ </aside>`;
+}
+function cite(s){
+ return `<div class="note"><div class="line">${ic(s.type==='observation'?'Eye':s.type==='other'?'Users':'MessageCircle')}${roles[s.type]}</div>${textBlock(s.text)}<small>${esc(s.ref)}</small></div>`;
+}
+function diagram(r){
+ function node(k){
+   const count=atKey(state,k).length;
+   return `<button class="node ${expanded===k?'chosen':''}" aria-expanded="${k===expanded}" ${act('showSources',k)}><span class="token ${category(k)}">${ic(fieldIcon(k))}</span><span><small>${esc(JSON.parse(k)[1]?themeName(k):CATEGORY_NAMES[category(k)])}</small><b>${esc(keyName(k))}</b><span class="line">${words(count,'oplysning','oplysninger')}${ic(expanded===k?'ChevronUp':'ChevronDown')}</span></span></button>`;
+ }
+ const list=expanded?atKey(state,expanded):[];
+ return `<div class="map">${node(r.a)}<div class="bridge"><span>${relationTypes[r.type]}</span>${ic('Link2')}</div>${node(r.b)}</div>
+ ${expanded?`<div class="evidence">${list.map(cite).join('')||'<p class="secondary">Feltet er tomt.</p>'}
+ <div class="between">${list.length?btn('Se felt i udredningen','group','Files','link',expanded):btn('Tilføj oplysning','sourceadd','Plus','link',expanded)}${btn('Skjul','showSources','ChevronUp','link',expanded)}</div></div>`:''}`;
+}
+function heading(r,compact=false){return `<div class="hd"><div class="between">${mark(r)}<div class="line taskTools">${statusOf(r)==='ready'?btn('Sammenhold oplysninger','assess','Columns2','compareBtn'):''}${mini('Muligheder for afklaringen','options','Ellipsis',r.id)}</div></div>
+ <h1>${esc(r.question)}</h1>${!compact&&r.meaning&&!r.rounds.some(q=>q.note)?textBlock(r.meaning,'p','lead'):''}</div>`}
+function artwork(r){return r.type==='support'?`<div class="bubbles" aria-hidden="true">${ic('MessagesSquare')}</div>`:
+ `<div class="paper" aria-hidden="true"><div class="back"></div><div class="sheet"><b></b><i></i><i></i><em></em><i></i></div><div class="pen"></div></div>`}
+function canDemo(r){return state.mode==='demo'&&demos[r.id]&&!r.rounds.some(q=>q.kind==='result')&&r.action===examples.find(q=>q.id===r.id)?.action&&state.purpose===original.purpose&&state.wishes===original.wishes&&r.question===examples.find(q=>q.id===r.id)?.question&&r.meaning===examples.find(q=>q.id===r.id)?.meaning}
+function plan(r){
+ const prev=last(r);
+ return `<div class="plan"><div><h2>${prev?'Din næste handling':'Sådan kan du afklare det'}</h2>${textBlock(r.action)}
+ <div class="actions">${btn('Registrér resultat','result','SquarePen','primary')}${canDemo(r)?btn('Prøv et eksempel','demo','FlaskConical',''):''}</div></div>${artwork(r)}</div>`;
+}
+function newInfo(r){
+ const stage1=statusOf(r)==='assess',q=stage1?last(r):null,d=changed(state,r),delta=d.added;
+ const additions=delta.map(a=>`<div class="note">${textBlock(src(a.id).text)}<small class="hint">${esc(src(a.id).ref)} · ${roles[src(a.id).type]}</small>${btn('Se under '+keyName(a.key),'seeEntry','Files','link',JSON.stringify(a))}</div>`).join('');
+ const changes=d.removed.map(a=>`<div>Fjernet fra ${esc(keyName(a.key))}${textBlock(src(a.id).text,'p','secondary')}</div>`).join('');
+ const note=latestNote(r);
+ const prepare=stage1?(note&&note.after===q.basis?note.note:q.meaning||q.question):r.closed?'Afklaringen var afsluttet.':r.action||r.question;
+ 
+ const oldIds=[...new Set(JSON.parse(r.stamp).slice(2).flatMap(f=>JSON.parse(f)))];
+ const other=state.relations.filter(z=>z.id!==r.id&&staleRelation(state,z)&&changed(state,z).added.some(a=>delta.some(d2=>d2.id===a.id)));
+ const saved=q&&src(q.sid);
+ return `<section class="changeBlock"><div class="changes">
+  <div><div class="line">${ic('History')}${stage1?'Før handlingen':'Tidligere grundlag'}</div>${textBlock(prepare)}
+  <details><summary>${words(oldIds.length,'tidligere oplysning','tidligere oplysninger')}</summary><div class="rows">${oldIds.map(x=>cite(src(x))).join('')}</div></details>
+  ${note&&prepare!==note.note?`<details><summary>Tidligere bemærkning</summary>${textBlock(note.note)}</details>`:''}
+  ${d.purpose?textBlock('Tidligere formål · '+d.priorPurpose,'p','secondary'):''}${d.wishes?textBlock('Tidligere ønske · '+(d.priorWish||'Ikke angivet'),'p','secondary'):''}
+  </div>
+  <div class="latest"><div class="line">${ic('FileDiff')}${stage1?'Ny oplysning':'Det har ændret sig'}</div><div class="rows tight">
+   ${additions}${changes}
+   ${d.purpose?textBlock('Nyt formål · '+state.purpose):''}${d.wishes?textBlock('Nyt ønske · '+(state.wishes||'Ikke angivet')):''}
+   ${saved&&!delta.some(x=>x.id===q.sid)?`<div class="flash">Oplysningen er taget ud af feltet.${btn('Se den oprindelige kilde','source','LibraryBig','link',q.sid)}</div>`:''}
+  </div></div>
+ </div>
+ ${other.length?`<div class="impact">${other.map(z=>`<button type="button" ${act('task',z.id)}>${ic('GitFork')}<span>Oplysningen indgår også i »${esc(z.title)}«</span>${ic('ChevronRight')}</button>`).join('')}</div>`:''}
+ </section>`;
+}
+function reviewBlock(r){
+ const s=statusOf(r),isReady=s==='assess';
+ if(s==='missing'){
+   const gone=changed(state,r).removed.filter(item=>!atKey(state,item.key).length);
+   return `<div class="flash section">${textBlock('Et felt mangler kildeoplysninger. Genplacér en kilde, eller tilføj en ny oplysning, før du fortsætter.')}<div class="actions">${btn('Gå til kilder','tab','LibraryBig','link','kilder')}${btn('Tilføj oplysning','sourceadd','Plus','link',atKey(state,r.a).length?r.b:r.a)}</div></div>
+    ${gone.map(item=>`<div class="section inset">${cite(src(item.id))}${btn('Sæt tilbage i '+keyName(item.key),'restoreEntry','RotateCcw','link',JSON.stringify(item))}</div>`).join('')}`;
+ }
+ const lost=isReady&&!atKey(state,last(r).to).some(x=>x.id===last(r).sid);
+ return `${newInfo(r)}<h2>${isReady?'Hvad betyder resultatet?':'Har den nye viden betydning her?'}</h2>
+  <p class="secondary" style="margin-top:7px">${lost?'Sæt først den oprindelige oplysning tilbage i feltet.':isReady?'Beskriv, hvad du nu ved, og vælg, om spørgsmålet kræver mere opfølgning.':'Gennemgå ændringen, før du bruger afklaringen videre. En tidligere bemærkning indgår først igen, når du har vurderet den på det nye grundlag.'}</p>
+  <div class="actions section cta">${lost?btn('Genplacér resultatet','restoreResult','Plus','primary'):btn(isReady?'Vurdér resultat':'Vurdér ændring','assess','MessageSquareText','primary')}
+  ${!isReady&&!r.closed&&r.action?btn('Behold min plan','retain','Check'):''}${!isReady&&!r.closed?btn(r.action?'Ret planen':'Ret spørgsmålet','editrel','Pencil','ghost'):''}</div>
+  <details><summary>Se sammenhæng og kilder</summary>${r.meaning?textBlock(r.meaning,'p','secondary section'):''}${diagram(r)}</details>`;
+}
+function summary(r){
+ const q=last(r),annot=latestNote(r);
+ if(!q)return '';
+ const valid=annot&&!r.changedSince&&annot.after===current(state,r);
+ if(q.kind==='attempt')return `<div class="section inset"><h3>Ingen ny oplysning</h3>${textBlock(q.reason)}<small>${esc(q.ref)} · Kun i arbejdssporet</small></div>`;
+ if(!valid&&annot)return `<div class="flash section">Du har ændret grundlaget for din tidligere bemærkning. Den er udeladt fra kopien. ${btn('Gennemgå bemærkning','assess','MessageSquareText','link')}</div>`;if(!valid)return q.kind==='retain'?'<div class="blurb section">Du har gennemgået ændringen og beholdt din plan.</div>':'';
+ return `<div class="section inset"><div class="line labelTitle">${ic('FileCheck2')}<h3>Din seneste bemærkning</h3></div>${textBlock(annot.note)}${proofLine(annot,r)}<div class="actions">${btn('Se i udredningen','shownote','Files','link',r.id)}${btn('Redigér','assess','Pencil','link')}${btn('Kopiér bemærkning','copyNote','Copy','link',r.id)}</div></div>`;
+}
+function ledger(r){
+ if(!r.rounds.length)return '';
+ return `<section class="panel group"><h2>Afklaringens forløb</h2>${[...r.rounds].reverse().map((q,i)=>{
+ const info=q.sid&&src(q.sid);
+ const [purpose,wishes,...ids]=JSON.parse(q.basis);
+ const oldIds=[...new Set(ids.flatMap(list=>JSON.parse(list)))];
+ return `<details ${i===0&&q.done?'open':''}><summary><span>${esc(info?info.ref:q.kind==='attempt'?q.ref:q.kind==='existing'?'Vurderet ud fra sagens oplysninger':q.kind==='revision'?'Revideret bemærkning':'Gennemgang af grundlaget')}</span></summary>
+ <div class="listnote"><h4>${q.action?(q.sid||q.reason?'Planlagt handling':'Tidligere plan'):'Spørgsmål'}</h4>${textBlock(q.action||q.question)}</div>
+ ${info?`<div class="listnote"><h4>${roles[info.type]} · ${esc(keyName(q.to))}</h4>${textBlock(info.text)}${btn('Find kilden','source','LibraryBig','link',q.sid)}</div>`:''}
+ ${q.reason?`<div class="listnote"><h4>Ingen ny oplysning</h4>${textBlock(q.reason)}</div>`:''}
+ ${q.note?`<div class="listnote"><h4>Din bemærkning på det tidspunkt</h4>${textBlock(q.note)}${proofLine(q)}</div>`:''}
+ <div class="listnote"><h4>${q.kind==='retain'?'Planen blev fastholdt':q.done?q.closed?'Spørgsmålet blev afsluttet':'Planlagt opfølgning':'Afventer din vurdering'}</h4>${q.next?textBlock(q.next):''}
+ <details><summary>Grundlag før ændringen</summary><div class="rows">${textBlock(purpose,'p','secondary')}${wishes?textBlock(wishes,'blockquote'):''}${oldIds.map(id=>cite(src(id))).join('')}</div></details></div>
+ </details>`}).join('')}</section>`;
+}
+function tasksView(){
+ const r=active();
+ if(!r)return `<div class="panel pad rows"><h1>Start en afklaring</h1>${textBlock(state.purpose)}<div class="empty"><h2>${liveGroups().length<2?'Placér oplysninger i to relevante felter':'Vælg to felter, der hænger sammen'}</h2><p>${liveGroups().length<2?'Du kan placere en oplysning fra en samtale i et felt og bruge en anden oplysning til at belyse samme situation fra en ny vinkel.':'Stil et spørgsmål. Se derefter, om du allerede har svar nok i sagen.'}</p>${liveGroups().length<2?btn('Gå til kilder','tab','LibraryBig','primary','kilder'):btn('Ny afklaring','newrel','Plus','primary')}</div></div>`;
+ const status=statusOf(r),closed=status==='closed',next=activeTasks(state).find(z=>z.id!==r.id);
+ return `<div class="grid">${taskNav()}<div class="stack">
+  <article class="panel mainCard" id="current">${heading(r,!['ready','weigh'].includes(status))}
+  ${['ready','weigh'].includes(status)?`<div class="readyBody"><div class="evidenceMap"><div class="mobileOnly eyebrow">${relationTypes[r.type]}</div>${diagram(r)}</div>${summary(r)}${status==='ready'?plan(r):weighPlan(r)}</div>`:closed?`${summary(r)}
+    <div class="section"><h2>${next?'Næste åbne spørgsmål':'Gennemgå udredningen'}</h2>
+    <p class="muted" style="margin:8px 0 16px">${next?esc(next.question):'Du har afsluttet de oprettede spørgsmål. Sammenhold udredningen med formålet, og vurdér, om noget væsentligt mangler.'}</p>
+    <div class="actions cta">${next?btn('Gå til '+next.title,'task','ListChecks','primary',next.id):btn('Se udredning','tab','Files','primary','udred')}${btn('Genåbn spørgsmålet','reopen','RotateCcw')}</div></div>
+    <details><summary>Se sammenhæng og kilder</summary>${diagram(r)}</details>`:reviewBlock(r)}
+  <div class="footbar">${btn('Se udredning','tab','Files','link','udred')}${['ready','closed'].includes(status)?btn('Kopiér arbejdsnotat','worktext','Copy','link'):btn('Se arbejdsspor','hist','History','link')}</div>
+  </article>
+  ${ledger(r)}
+ </div></div>`;
+}
+function sourceView(){
+ const count=listCount();
+ const entry=s=>{
+  const loc=dest(s.id),skip=state.excluded.includes(s.id);
+  const related=state.relations.find(r=>r.rounds.some(q=>q.sid===s.id));
+  return `<article class="panel group ${s.id===focusSource?'focusentry':''}" id="s-${s.id}">
+   <div class="between"><div class="line"><span class="token">${ic(s.type==='citizen'?'MessageCircle':s.type==='other'?'Users':'Eye')}</span><div><h3>${roles[s.type]}</h3><span class="hint">${esc(s.ref)}</span></div></div>
+    ${!loc.length?`<span class="badge ${skip?'closed':'review'}">${skip?'Fravalgt':'Ikke placeret'}</span>`:''}</div>
+   ${textBlock(s.text,'p','section')}
+   ${loc.map(p=>`<div class="between" style="border-top:1px solid var(--line);padding:4px 0">${btn(keyPath(p.key),'seeEntry','Files','link',JSON.stringify({key:p.key,id:s.id}))}${mini('Fjern placering i '+keyName(p.key),'unplace','X',JSON.stringify(p))}</div>`).join('')}
+   <div class="between actions baseFoot">${btn(loc.length?'Placér i endnu et felt':'Placér i udredningen','place','Plus',loc.length?'small':'primary',s.id)}
+   ${related?btn(related.title,'task','Waypoints','link',related.id):''}${btn('Mere fra samme kilde','same','Plus','link',s.id)}${!loc.length?btn(skip?'Genåbn':'Fravælg','skip',skip?'RotateCcw':'MinusCircle','link',s.id):''}</div></article>`;
+ };
+ return `<div class="grid"><aside class="aside desktopOnly">
+   <div class="rail panel"><h3>Kilder i sagen</h3><p class="secondary">${count?words(count,'oplysning mangler','oplysninger mangler')+' en placering.':'Alle oplysninger er placeret eller fravalgt.'}</p>
+   <div class="divided rows tight">${btn('Se udredning','tab','Files','','udred')}${btn('Se afklaringer','tab','Waypoints','','afklar')}</div></div>
+   ${caseInfo()}</aside><div>
+   <div class="between fileHead"><div><h1>Kilder</h1><p class="secondary">${words(state.sources.length,'oplysning','oplysninger')} fra ${words(distinctSources(state),'kilde','kilder')}. Bevar kildens egne ord.</p></div>${btn('Ny oplysning','sourceadd','Plus','primary')}</div>
+   <div class="stack">${[...state.sources].reverse().map(entry).join('')||'<div class="empty">Tilføj den første oplysning fra en fiktiv samtale, en anden kilde eller din egen observation.</div>'}</div>
+ </div></div>`;
+}
+function sourceEntry(s,key){
+ const related=state.relations.find(r=>r.rounds.some(q=>q.sid===s.id));
+ return `<div class="entry ${s.id===highlight&&focusKey===key?'new chosenEvidence':''}">
+ ${s.id===highlight&&focusKey===key?`<div class="eyebrow">${esc(keyPath(key))}</div>`:''}
+ ${textBlock(s.text)}<small>${esc(s.ref)}</small>
+ <div class="between actions">${btn('Se kilde','source','LibraryBig','link',s.id)}${related?btn(related.title,'task','Waypoints','link',related.id):''}
+ ${mini('Fjern placering','unplace','X',JSON.stringify({id:s.id,key}))}</div></div>`;
+}
+function groupView(g){
+ const k=g.key,notes=annotations(state,k),own=state.notes[k],related=state.relations.filter(r=>allKeys(r).includes(k));
+ const nextSource=state.sources.find(s=>!dest(s.id).length&&!state.excluded.includes(s.id));
+ const byRole=Object.keys(fields).map(role=>{
+  let matches=g.items.filter(x=>x.s.type===role);
+  return matches.length?`<section><h3 class="line">${ic(role==='citizen'?'MessageCircle':role==='other'?'Users':'Eye')}${fields[role]}</h3>${matches.map(x=>sourceEntry(x.s,k)).join('')}</section>`:'';
+ }).join('');
+ const textnotes=notes.map(({note,r,old})=>`<div class="${old?'flash':'newnote'} ${highlight==='note-'+r.id?'chosenEvidence':''}">
+  ${highlight==='note-'+r.id?`<div class="eyebrow">${esc(keyPath(k))}</div>`:''}
+  <div class="between actions"><b>${esc(r.title)}</b>${old?'<span class="hint">Udeladt ved kopiering</span>':''}</div>
+  ${textBlock(note.note)}${proofLine(note,old?null:r)}
+  ${old?`<p>Kontrollér bemærkningen på det ændrede grundlag.</p>`:''}
+  ${btn(old?'Gennemgå afklaring':'Se hvad der førte hertil','task','Waypoints','link',r.id)} ${['ready','closed','weigh'].includes(statusOf(r))?btn('Redigér bemærkning','reviewOlder','Pencil','link',r.id):''}
+ </div>`).join('');
+ return `<article class="panel group ${focusKey===k?'focusentry':''}" id="g-${keyData(k)}">
+ <div class="between start"><div class="line start"><span class="token ${category(k)}">${ic(fieldIcon(k))}</span><div><div class="eyebrow">${esc(CATEGORY_NAMES[category(k)])}</div><h2>${esc(keyPath(k))}</h2></div></div>${mini('Kopiér felt','copyGroup','Copy',k)}</div>
+ ${focusKey===k&&nextSource?`<div class="blurb section"><div class="between actions"><span>${words(listCount(),'oplysning mangler','oplysninger mangler')} en placering.</span>${btn('Placér næste oplysning','place','Plus','small',nextSource.id)}</div></div>`:''}
+ ${byRole}
+ ${own||notes.length?`<section class="rows"><h3>Sagsbehandlers bemærkninger · analyse</h3>${textnotes}
+ ${own?`<div class="${staleNote(state,k)?'flash':'inset'}">${textBlock(own.text)}${staleNote(state,k)?'<p>Grundlaget er ændret. Gennemgå og gem igen, før teksten kommer med i kopien.</p>':''}</div>`:''}</section>`:''}
+ <div class="baseFoot actions between">${btn(own?'Redigér fri bemærkning':'Tilføj bemærkning','note','MessageSquareText','link',k)}${btn('Forbind med felt','newrel','Waypoints','small',k)}</div>
+ ${related.length?`<details ${focusKey===k?'open':''}><summary>${words(related.length,'afklaring','afklaringer')} knyttet til feltet</summary><div class="rows tight">${related.map(r=>`<button class="between" type="button" ${act('task',r.id)}>${esc(r.title)} ${mark(r)}</button>`).join('')}</div></details>`:''}
+ </article>`;
+}
+function draftView(){
+ const gs=liveGroups(),old=changedNotes(),un=listCount();
+ const pendingAssessment=state.relations.filter(r=>['assess','review','missing'].includes(statusOf(r)));
+ return `<div class="grid"><aside class="aside desktopOnly">
+ <div class="panel rail"><h3>Udredningsfelter</h3><nav>${gs.map(g=>btn(keyName(g.key),'group',fieldIcon(g.key),'',g.key)).join('')||'<small>Ingen placerede oplysninger</small>'}</nav><div class="divided rows">${btn('Forbind to felter','newrel','Waypoints')}${btn('Ny oplysning','sourceadd','Plus')}</div></div>
+ ${caseInfo()}</aside>
+ <div><div class="between fileHead"><div><h1>Din udredning</h1><p class="secondary">Her kan du se, hvor oplysninger og bemærkninger indgår.</p></div><div class="actions">${btn('Vis kopitekst','copyAll','Copy','primary','',!gs.length)}${btn('Ny oplysning','sourceadd','Plus','mobileOnly')}</div></div>
+ <div class="stack">
+ ${un?`<div class="flash">${words(un,'oplysning er','oplysninger er')} endnu ikke placeret. ${btn('Se kilder','tab','LibraryBig','link','kilder')}</div>`:''}
+ ${old?`<div class="flash">${words(old,'bemærkning er','bemærkninger er')} udeladt fra kopien, fordi grundlaget har ændret sig.</div>`:''}
+ ${pendingAssessment.length?`<div class="panel group rows tight"><h3>Kræver din stillingtagen</h3>${pendingAssessment.map(r=>`<button class="between" ${act('task',r.id)}>${esc(r.title)} ${mark(r)}</button>`).join('')}</div>`:''}
+ ${gs.map(groupView).join('')||`<div class="empty"><p>Vælg en kilde og placér oplysningen i det felt, den belyser.</p>${btn('Gå til kilder','tab','LibraryBig','primary','kilder')}</div>`}
+ </div></div></div>`;
+}
+function picked(data,selected){return data.map(([v,t])=>opt(v,t,selected===v)).join('')}
+function selectInput(id,label,opts,selected='',hint=''){
+ return `<div class="field"><label for="${id}">${esc(label)}</label><select required name="${id}" id="${id}">${picked(opts,selected)}</select>${hint?`<small>${esc(hint)}</small>`:''}</div>`;
+}
+function field(id,label,value='',placeholder='',hint='',lines=0,required=true){
+ const common=`name="${id}" id="${id}" placeholder="${esc(placeholder)}" ${required?'required':''}`;
+ return `<div class="field"><label for="${id}">${esc(label)}</label>${hint?`<small>${esc(hint)}</small>`:''}
+ ${lines?`<textarea ${common} rows="${lines}">${esc(value)}</textarea>`:`<input type="text" ${common} value="${esc(value)}">`}</div>`;
+}
+function options(id,legend,opts,checked=''){
+ return `<fieldset><legend>${esc(legend)}</legend><div class="opts">${opts.map(([k,t])=>`<label><input required type="radio" name="${id}" value="${esc(k)}" ${k===checked?'checked':''}>${esc(t)}</label>`).join('')}</div></fieldset>`;
+}
+function show(title,html,button='',submit=null,eyebrow='',extra=''){
+ const previous=modal.open;modal.className='';
+ modal.innerHTML=`<div class="between dialogtop"><div>${eyebrow?`<div class="eyebrow">${esc(eyebrow)}</div>`:''}<h2 id="modalHead">${esc(title)}</h2></div>${mini('Luk','close','X')}</div>
+ <form id="form" autocomplete="off"><div class="formbody">${html}<div class="formerr" id="err" role="alert"></div></div>
+ <div class="dialogactions">${extra}${button?`${btn('Annullér','close','','ghost')}<button class="primary" type="submit" id="save">${esc(button)}</button>`:''}</div></form>`;
+ if(!previous)modal.showModal();
+ $('form').onsubmit=e=>{
+   e.preventDefault();if(!submit)return;
+   for(const el of e.target.elements)if(el.required&&['textarea','text'].includes(el.type)&&!el.disabled&&!el.value.trim()){
+    el.focus();$('err').textContent='Feltet skal indeholde mere end mellemrum.';return;
+   }
+   const data=Object.fromEntries([...new FormData(e.target)].map(([k,v])=>[k,v.trim()]));
+   try{submit(data)}catch(error){showError(error)}
+ };
+ const h=$('modalHead');h.tabIndex=-1;h.focus({preventScroll:true});
+ modal.querySelector('.formbody').scrollTop=0;
+}
+function showError(error){if(modal.open){$('err').textContent=error.message;$('err').scrollIntoView({block:'nearest'})}else tip(error.message)}
+function panelButton(text,desc,kind,icon,arg=''){
+ return `<button type="button" class="pick" ${act(kind,arg)}>${ic(icon)}<span class="grow">${esc(text)}<small>${esc(desc)}</small></span>${ic('ChevronRight')}</button>`;
+}
+function confirmChoice(title,description,label,run){show(title,`<p>${esc(description)}</p>`,label,run)}
+function about(){
+ show('Om Spor 0.4',`<p>Spor er en øveprototype til sagsoplysning. Brug kun opdigtede oplysninger. Alt foregår på denne side. Dine ændringer forsvinder, når du genindlæser den.</p>
+ <h3>Sådan arbejder du</h3><div class="rows tight"><p>Åbn en afklaring og vælg »Sammenhold oplysninger«. Prøv at slå en oplysning fra. Du ændrer kun grundlaget for din bemærkning. Vælg derefter, om du kan afslutte spørgsmålet, eller om du har brug for at gøre mere. Du kan fortryde og gendanne trin i arbejdssporet. Spor tæller oplysninger med samme kildetype og samme angivelse af kilde og dato som én kilde.</p>
+ <p>Åbn et felt i diagrammet for at finde kilderne. Den stiplede linje viser et spørgsmål, der undersøges. Den dokumenterer ingen årsag.</p>
+ <p>Kopiteksten skelner mellem borgerens udsagn, andres oplysninger, observationer og dine faglige bemærkninger. En ændring i kilder eller formål kan betyde, at en tidligere bemærkning skal genovervejes.</p></div>
+ <p>Kun Aminas faste eksempler har skriveforslag. I andre sager skriver du selv. Sprogtip reagerer på enkelte vendinger som »du kan ikke« og »altid«. De kan overse noget eller ramme ved siden af. Du vurderer selv, hvad kilderne kan bære.</p>
+ <h3>Fagligt grundlag</h3><p>I eksemplet skelner du mellem, hvad Amina gør selv med eventuelle hjælpemidler, og hvad søsteren gør. Vurdér altid, hvad en øvelse kan fortælle om hverdagen.</p>
+ <p class="secondary">Social- og Boligstyrelsen (2024). <a href="https://admin.sbst.dk/Media/638730582830953857/5udg_VUM_Ha%C2%B0ndbog_%283698%29_SBST_web.pdf#page=49" target="_blank" rel="noopener noreferrer">Voksenudredningsmetoden version 2.0, metodehåndbog</a> (5. udg.). Se især s. 49 om formålet og s. 65–66 om sagsbehandlers bemærkninger. Udvalgte afsnit læst.</p>
+ <details class="references"><summary>Hvorfor kan du ændre kildevalget?</summary>
+ <p>Hvad går tabt, når du læser søsterens beskrivelse alene? Hos Andersen (2015) er borgerens perspektiv et udgangspunkt for analysen. Prøv at tilføje Aminas beskrivelse af de gange, søsteren bare sidder ved siden af.</p>
+ <p>Munro (1999) undersøger fejl i britiske børnesager, blandt andet hvor svært det kan være at ændre en tidlig forklaring. Det inspirerer her til at afprøve en anden læsning af de samme oplysninger. Virkningen af Spor i danske voksensager er ikke undersøgt.</p>
+ <p class="secondary">Andersen, M. L. (2015). <a href="https://vbn.aau.dk/da/publications/borgerperspektiver-som-drivkraft-i-sociale-analyser/" target="_blank" rel="noopener noreferrer">Borgerperspektiver som drivkraft i sociale analyser</a>. I M. Harder &amp; M. Appel Nissen (Red.), <i>Socialt arbejde i en foranderlig verden</i> (s. 105–117). Akademisk Forlag. AAU’s resumé og bibliografiske oplysninger læst.</p>
+ <p class="secondary">Munro, E. (1999). Common errors of reasoning in child protection work. <i>Child Abuse &amp; Neglect, 23</i>(8), 745–758. <a href="https://doi.org/10.1016/S0145-2134(99)00053-8" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/S0145-2134(99)00053-8</a>. Forlagets resumé og tekstuddrag læst.</p></details>
+ <p class="secondary">Afklaringer, historik og markering af ændringer er Innosocias egne designvalg. Spor foretager ingen samlet vurdering, fastsætter ingen funktionsniveauer og er ikke koblet til et fagsystem.</p>`);
+}
+function purposeForm(){
+ show('Hvad skal sagen belyse?',`${field('purpose','Formål med udredningen',state.purpose,'Hvilken konkret situation skal du forstå?', '',3)}
+ ${field('wishes','Borgerens ønske',state.wishes,'Skriv ønsket med borgerens egne ord.','Valgfrit',2,false)}
+ <p class="secondary section">Når du ændrer formålet eller ønsket, markerer Spor de eksisterende afklaringer og bemærkninger til gennemgang.</p>`,'Gem ændringer',v=>setAction({kind:'purpose',...v,label:'Formål og ønske gennemgået'},'Formål og ønske gemt.'),'Fiktiv sag · '+state.name);
+}
+function menu(){
+ show('Sagens indstillinger',`<div class="rows tight">
+ ${panelButton('Formål og ønske',state.purpose,'purpose','Target')}
+ ${panelButton('Vælg øvesag','Start forfra med Amina eller opret en tom, fiktiv sag.','reset','FolderOpen')}
+ ${panelButton('Kopiér planlagte handlinger','Kun aktuelle handlinger med uændret grundlag.','plan','Copy')}
+ ${panelButton('Om Spor og VUM','Sådan bruger du prototypen.','about','Info')}</div>`);
+}
+function resetDialog(){
+ show('Vælg øvesag',`<p class="secondary" style="margin-bottom:14px">Skiftet kan fortrydes. Anvend kun fiktive oplysninger.</p><div class="rows">
+ ${panelButton('Amina med to afklaringer','Sammenhold Aminas og søsterens udsagn, eller prøv en øvebetaling.','setup','ReceiptText','demo')}
+ ${panelButton('Amina fra første oplysning','Placér de fire oplysninger, og forbind selv felterne.','setup','NotebookPen','raw')}
+ ${panelButton('Tom øvesag','Arbejd med dit eget opdigtede eksempel fra bunden.','setup','FilePlus2','blank')}</div>`);
+}
+function startCase(mode){
+ if(mode==='blank'){
+   show('Tom øvesag',`<p class="blurb">Brug en opdigtet sag uden personoplysninger.</p>
+   ${field('name','Fiktivt kaldenavn','','Fx Kim')}${field('purpose','Hvad skal udredningen belyse?','','Fx Hvordan får Kim købt ind i en almindelig uge?', '',3)}
+   ${field('wishes','Hvad vil personen gerne kunne?','','Skriv ønsket med personens egne ord.','Valgfrit',2,false)}`,'Start øvesag',v=>setAction({kind:'setup',mode,...v,label:'Øvesag startet · '+v.name},'Tom øvesag oprettet.','kilder'));
+ }else setAction({kind:'setup',mode,label:mode==='raw'?'Amina fra første oplysning':'Amina med to afklaringer'},'Øvesagen er klar.',mode==='raw'?'kilder':'afklar','pay');
+}
+function history(){
+ const jumpBtn=(i,t,desc)=>`<button type="button" class="histrow ${i===cursor?'here':i>cursor?'future':''}" ${act('jump',i)} ${i===cursor?'disabled':''}>${ic(i===cursor?'CircleCheck':i>cursor?'Redo2':'History')}<span>${esc(t)}<small>${esc(desc)}</small></span></button>`;
+ show('Arbejdsspor',`<p class="secondary" style="margin-bottom:16px">Vælg et tidligere trin for at gå tilbage. Du kan gendanne senere trin, indtil du gemmer en ny ændring. Historikken gælder kun, så længe siden er åben.</p>
+ ${actions.map((a,i)=>jumpBtn(i+1,a.label||'Ændring',[(cursor===i+1?'Her er du':cursor<=i?'Kan gendannes':'Gå tilbage hertil'),a.detail].filter(Boolean).join(' · '))).reverse().join('')}
+ ${jumpBtn(0,'Amina · to planlagte afklaringer',cursor?'Gå tilbage til udgangspunktet':'Her er du')}`,'',null,'Historik for øvesager');
+}
+function sourceFields(x={},r=null){
+ return `${selectInput('type','Hvor kommer oplysningen fra?',[['','Vælg kilde'],...Object.entries(roles)],x.type)}
+ ${field('ref','Kilde og dato',x.ref,'Fx samtale med borgeren · 8. april')}
+ ${field('text','Hvad blev sagt, eller hvad så du?',x.text,'Beskriv en konkret situation. Hvad gjorde personen selv, og hvilken hjælp fik personen?','Hold din fortolkning adskilt. Du kan skrive den bagefter.',3)}
+ ${r?selectInput('to','Hvor skal oplysningen stå?',[[r.a,keyPath(r.a)],[r.b,keyPath(r.b)]],x.to||r.b):''}`;
+}
+function makeSource(v){return {id:uid('s'),text:v.text,type:v.type,ref:v.ref}}
+function sourceAdd(k,prior=null){
+ show('Ny kildeoplysning',`<div class="blurb">Registrér en fiktiv oplysning ad gangen. ${k?'Den bliver placeret under '+esc(keyPath(k))+'.':'Bagefter kan du vælge, hvor den skal bruges.'}</div>${sourceFields(prior?{type:prior.type,ref:prior.ref}:{})}`,k?'Føj til felt':'Tilføj kilde',v=>{
+ const source=makeSource(v),a={kind:'add',source,label:'Kilde tilføjet',detail:source.ref};
+ if(k)setAction({kind:'batch',steps:[a,placed(source.id,k)],label:'Oplysning tilføjet i '+keyName(k),detail:source.ref},'Oplysningen indgår i feltet.','udred',k,source.id);
+ else{setAction(a,'Kilden er gemt i denne øvesag.','kilder',source.id);placeForm(source.id,true)}
+ },'Kilder');
+}
+function placeForm(id,justAdded=false){
+ const x=src(id),hint=x.hint&&dest(id).length===0?x.hint:['',''];
+ const themes=Object.entries(CATEGORY_NAMES).map(([v,n])=>`<optgroup label="${n}">${Object.entries(VUM_THEMES).filter(([t,obj])=>obj.category===v).map(([t])=>opt(t,t,hint[0]===t)).join('')}</optgroup>`).join('');
+ show('Placér oplysningen',`${cite(x)}<div class="field"><label for="theme">Tema</label><select required name="theme" id="theme">${opt('','Vælg tema')}${themes}</select></div>
+ <div class="field"><label for="sub">Undertema</label><select id="sub" name="sub"></select></div>
+ <div class="blurb section" id="destHint" aria-live="polite"></div>${hint[0]?'<p class="secondary">Placeringen er et forslag til denne øvesag. Du kan vælge et andet felt.</p>':''}`,
+ 'Placér i udredningen',v=>{
+   const k=keyOf(v.theme,v.sub);req(!dest(id).some(z=>z.key===k),'Oplysningen er allerede placeret her.');
+   setAction({...placed(id,k),label:'Oplysning placeret i '+keyName(k),detail:x.ref},'Oplysningen står nu under '+keyName(k)+'.','udred',k,id);
+ },justAdded?'Kilden er tilføjet. Du kan placere den senere.':'Kilder · '+roles[x.type]);
+ const hintText=()=>{const t=$('theme').value;const dest=t?[CATEGORY_NAMES[VUM_THEMES[t].category],t,$('sub').value,fields[x.type]].filter(Boolean).join(' / '):'Vælg et tema for at se placeringen.';$('destHint').textContent=dest};
+ const subs=pre=>{
+   const t=$('theme').value;
+   $('sub').innerHTML=opt('','Kun overtema')+(VUM_THEMES[t]?.subs||[]).map(k=>opt(k,k,k===pre)).join('');
+   $('sub').disabled=!t;hintText()
+ };
+ subs(hint[1]);$('theme').onchange=()=>subs('');$('sub').onchange=hintText;
+}
+function placeRemove(v){
+ const p=JSON.parse(v);
+ const affected=state.relations.filter(r=>[r.a,r.b].includes(p.key)).length;
+ confirmChoice('Fjern placering?',`Kilden bevares. Oplysningen fjernes fra »${keyName(p.key)}«. ${affected?'Det ændrer grundlaget for '+words(affected,'afklaring','afklaringer')+'.':''}`,'Fjern placering',()=>setAction({kind:'remove',...p,label:'Placering fjernet fra '+keyName(p.key),detail:src(p.id).ref},'Placeringen er fjernet. Kilden er bevaret.'));
+}
+function freeNote(key){
+ const g=liveGroups().find(gg=>gg.key===key),old=state.notes[key];
+ show('Faglig bemærkning',`<details ${staleNote(state,key)?'open':''}><summary>${words(g.items.length,'oplysning','oplysninger')} i feltet</summary><div class="rows">${g.items.map(x=>cite(x.s)).join('')}</div></details>
+ ${field('text','Hvad viser oplysningerne om hverdagen?',old?.text,'Du fortæller, at … Det er fortsat uklart, om …','Skriv til borgeren i du-form. Angiv, hvad du lægger vægt på, og hvad du er i tvivl om.',4)}<div id="freeCue" class="subAlert" aria-live="polite" hidden></div>`,'Gem bemærkning',v=>setAction({kind:'note',key,text:v.text,label:'Bemærkning gemt',detail:keyPath(key)},'Bemærkning gemt.','udred',key),keyPath(key));
+ $('text').oninput=()=>languagePrompt($('text'),$('freeCue'));$('text').oninput();
+}
+function relationForm(id='',fromKey=''){
+ const gs=liveGroups(),old=rel(id);
+ if(gs.length<2){
+   show('Forbind to felter',`<p>Placér først oplysninger i to relevante udredningsfelter. Du har ${gs.length} nu.</p><div class="actions section">${btn('Gå til kilder','tab','LibraryBig','primary','kilder')}</div>`);return;
+ }
+ const keys=gs.map(g=>g.key);
+ const k1=old?.a||fromKey||keys[0];
+ const k2=old?.b||keys.find(k=>k!==k1&&!state.relations.some(z=>[z.a,z.b].includes(k)&&[z.a,z.b].includes(k1)))||keys.find(k=>k!==k1);
+ const fieldsList=keys.map(k=>[k,keyPath(k)]);
+ const body=old?`<div class="inset">${esc(keyPath(old.a))}<br>${esc(keyPath(old.b))}</div>`:`${selectInput('a','Første felt',fieldsList,k1)}${selectInput('b','Andet felt',fieldsList,k2)}`;
+ show(old?'Ret afklaring':'Ny afklaring',`${body}
+ <div id="showPair"></div>
+ ${selectInput('type','Hvad undersøger du?',Object.entries(relationTypes),old?.type||'hypothesis')}
+ 
+ ${field('question','Hvilket spørgsmål skal du have svar på?',old?.question,'Fx Hvornår på indkøbsturen bliver det svært?', '',2)}
+ ${field('meaning','Hvad gør dig i tvivl?',old?.meaning,'Hvad ved du allerede, og hvad er du usikker på?','Valgfrit. Beskriv en mulig sammenhæng eller forskellen på to udsagn.',2,false)}
+ ${field('action','Har du allerede en plan?',old?.action,'Fx Gennemgå sidste indkøbstur sammen med borgeren.','Valgfrit. Lad feltet stå tomt, hvis du først vil se, hvad oplysningerne kan give svar på.',2,false)}
+ ${field('title','Kort navn på opgaven',old?.title,'Fx Indkøb på egen hånd','Valgfrit. Ellers bruger vi spørgsmålet som navn.',0,false)}
+ ${old&&staleRelation(state,old)?'<p class="flash section">Når du gemmer, knyttes planen til det aktuelle grundlag. Ældre bemærkninger bliver i historikken.</p>':''}`,'Gem afklaring',v=>{
+   const a=old?.a||v.a,b=old?.b||v.b;req(a!==b,'Vælg to forskellige felter.');
+   v.title=v.title||v.question;const ref=old?.id||uid('rel');
+   setAction({kind:'relation',...v,id:ref,a,b,label:old?'Plan redigeret':'Afklaring oprettet',detail:v.title},'Afklaringen er klar.','afklar',ref);
+ },'Sagsoplysning');
+ const updatePreview=()=>{
+  const keys=old?[old.a,old.b]:[$('a').value,$('b').value];
+  const r=!old&&state.relations.find(r=>[r.a,r.b].includes(keys[0])&&[r.a,r.b].includes(keys[1]));
+  const same=keys[0]===keys[1];
+  $('showPair').innerHTML=same?'<p class="flash section">Vælg to forskellige felter.</p>':r?`<div class="flash section">Felterne er allerede forbundet. ${btn('Åbn '+r.title,'task','Waypoints','link',r.id)}</div>`:`<details ${old?'open':''}><summary>Se kildegrundlaget</summary>${keys.map(k=>`<h3>${esc(keyName(k))}</h3><div class="rows">${atKey(state,k).map(cite).join('')}</div>`).join('')}</details>`;
+  $('save').disabled=!!r||same;
+ };
+ if(!old)$('a').onchange=$('b').onchange=updatePreview;updatePreview();
+}
+function taskOptions(r){
+ const s=statusOf(r);
+ show(r.title,`<div class="rows">
+ ${['ready','review','weigh'].includes(s)&&!r.closed?panelButton('Ret afklaring','Justér det spørgsmål, du vil belyse, eller den næste handling.','editrel','Pencil'):''}
+ ${s==='ready'?panelButton('Ingen ny oplysning','Notér et aflyst møde eller et forsøg, der ikke gav svar.','attempt','CalendarClock'):''}
+ ${s==='closed'?panelButton('Genåbn spørgsmålet','Planlæg en ny handling med samme kildegrundlag.','reopen','RotateCcw'):''}
+ ${panelButton('Se udredning','Gennemgå kilder og bemærkninger efter tema.','tab','Files','udred')}
+ ${panelButton('Fjern afklaring','Kilderne bliver i udredningen. Afklaringens egne bemærkninger fjernes fra udkastet.','delrel','Trash2')}</div>`);
+}
+function outcomeForm(r,example=-1){
+ const demo=example>=0&&canDemo(r)?demos[r.id][example]:null;
+ const empty={to:[r.a,r.b].find(k=>category(k)==='A')||r.b};
+ show('Hvad skete der?',`${demo?`<div class="demo-line"><span class="line">${ic('FlaskConical')}${esc(demo.name)}</span>
+ ${demos[r.id].length>1?btn('Vis andet udfald','demoOther','RefreshCcw','link',1-example):btn('Ryd eksempel','result','Eraser','link')}</div>`:''}
+ <div class="inset"><h4>${esc(r.question)}</h4><p class="secondary" style="margin-top:5px">${esc(r.action)}</p></div>
+ ${sourceFields(demo||empty,r)}
+ <div class="blurb quiet" id="location" aria-live="polite"></div>
+ <div class="actions between" style="margin-top:10px">${btn('Ingen ny oplysning','attempt','CalendarClock','link')}
+ </div>`,'Føj til udredningen',v=>{
+   const exact=demo&&['to','text','ref','type'].every(k=>demo[k]===v[k]);
+   setAction({kind:'result',id:r.id,source:makeSource(v),to:v.to,demo:exact?example:null,label:'Resultat registreret · '+r.title,detail:keyPath(v.to)},'Ny kilde i '+keyName(v.to)+'.','afklar',r.id);
+ },(demo?'Fiktivt eksempel · ':'Registrér resultat · ')+r.title);
+ function updateLocation(){
+   const role=$('type').value;
+   $('location').textContent='Udredning / '+keyPath($('to').value)+(role?' / '+fields[role]:'');
+ }
+ $('to').onchange=$('type').onchange=updateLocation;updateLocation();
+}
+function hookDecision(){
+ const set=()=>{
+  const choice=$('form').querySelector('[name=decision]:checked')?.value;
+  $('endWrap').hidden=choice!=='end';$('nextWrap').hidden=choice!=='more';$('next').disabled=choice!=='more';
+  $('save').disabled=!choice;
+  if(choice)$('save').textContent=choice==='end'?'Gem og afslut spørgsmålet':'Gem og følg op';
+ };
+ $('form').querySelectorAll('[name=decision]').forEach(x=>x.onchange=()=>{set();const box=$('nextWrap').hidden?$('endWrap'):$('nextWrap');box.scrollIntoView({block:'nearest'})});set();
+}
+function attemptForm(r){
+ show('Ingen ny oplysning',`<div class="blurb">Din registrering går kun i arbejdssporet. Den opretter ingen ny kilde eller bemærkning i udredningen.</div>
+ ${field('ref','Kontaktform og dato','','Fx planlagt møde · 8. april')}
+ ${field('reason','Hvad skete der?','','Fx Mødet blev aflyst. Vi aftalte at finde en ny tid.','Hvis du stopper her, så beskriv også hvorfor.',2)}
+ ${options('decision','Næste skridt',[['more','Planlæg ny handling'],['end','Afslut spørgsmålet']],'more')}
+ <div id="nextWrap">${field('next','Din næste handling','','Fx Aftal en ny dato med borgeren.','',2)}</div>
+ <div class="flash section" id="endWrap" hidden>Du afslutter afklaringen uden en ny oplysning. Årsagen bliver stående i arbejdssporet.</div>`,'Gem',v=>{
+  setAction({kind:'attempt',id:r.id,ref:v.ref,reason:v.reason,next:v.next||'',closed:v.decision==='end',label:'Forsøg uden ny oplysning',detail:v.ref},'Forsøget er registreret. Udredningen er uændret.','afklar',r.id)
+ },r.title);hookDecision();
+}
+let selectedCopy='';
+async function copyText(t){
+ if(!t){tip('Ingen aktuel tekst at kopiere.');return}
+ try{
+   if(!navigator.clipboard?.writeText)throw Error('Kopiér manuelt');
+   await navigator.clipboard.writeText(t);
+   if(modal.open)modal.close();tip('Teksten er kopieret.');
+ }catch{
+   const a=document.createElement('textarea');a.value=t;a.readOnly=true;
+   (modal.open?modal.querySelector('.formbody'):document.body).append(a);a.select();
+   let done=false;try{done=document.execCommand('copy')}catch{}a.remove();
+   if(done){if(modal.open)modal.close();tip('Teksten er kopieret.')}
+   else copyPreview(t,true)
+ }
+}
+function copyPreview(txt,manual=false){
+ selectedCopy=txt;
+ const notice=manual?'Automatisk kopiering er blokeret. Markér teksten og vælg Kopiér.':'Gennemgå din tekst. Arbejdsspørgsmål, tidligere versioner og planer er holdt ude.';
+ show('Kopitekst',`<p class="secondary">${notice}</p>${!manual&&changedNotes()?'<div class="flash section">Bemærkninger med ændret grundlag er udeladt.</div>':''}
+ <div class="field"><label for="copybox">Tekst til fagsystemet</label><textarea rows="11" readonly id="copybox">${esc(txt)}</textarea></div>`,'',null,'Fiktiv øvesag',manual?btn('Markér alt','selecttext','TextSelect','primary'):btn('Kopiér tekst','copyNow','Copy','primary'));
+ if(manual)$('copybox').select();
+}
+function processAct(k,v){
+ const r=active();
+ switch(k){
+ case 'close':modal.close();break;
+ case 'tab':case 'task':case 'group':case 'source':case 'seeEntry':
+   if(modal.open)modal.close();
+   if(k==='tab')go(v);
+   if(k==='task')go('afklar',v);
+   if(k==='group')go('udred',v);
+   if(k==='source')go('kilder',v);
+   if(k==='seeEntry'){const x=JSON.parse(v);go('udred',x.key,x.id)}
+   break;
+ case 'showSources':{
+   const y=main.querySelector('.map')?.getBoundingClientRect().top;
+   expanded=expanded===v?'':v;render();
+   const target=[...main.querySelectorAll('.node')].find(x=>x.dataset.val===v);
+   if(target){
+     const details=target.closest('details');if(details)details.open=true;
+     target.focus({preventScroll:true});window.scrollBy(0,main.querySelector('.map').getBoundingClientRect().top-y);
+   }
+   break;
+ }
+ case 'purpose':purposeForm();break;
+ case 'menu':menu();break;
+ case 'about':about();break;
+ case 'reset':resetDialog();break;
+ case 'setup':startCase(v);break;
+ case 'undo':if(cursor)jump(cursor-1);break;
+ case 'redo':if(cursor<actions.length)jump(cursor+1);break;
+ case 'hist':history();break;
+ case 'jump':jump(Number(v));break;
+ case 'newrel':relationForm('',v);break;
+ case 'editrel':relationForm(r.id);break;
+ case 'options':taskOptions(r);break;
+ case 'delrel':confirmChoice('Fjern afklaringen?', 'Afklaringens egne bemærkninger fjernes fra udkastet. Alle kilder bliver stående. Du kan fortryde i arbejdssporet.','Fjern afklaring',()=>setAction({kind:'removeRelation',id:r.id,label:'Afklaring fjernet',detail:r.title},'Afklaringen er fjernet.','afklar'));break;
+ case 'same':sourceAdd('',src(v));break;
+ case 'shownote':go('udred',latestNote(rel(v)).field,'note-'+v);break;
+ case 'sourceadd':sourceAdd(v);break;
+ case 'place':placeForm(v);break;
+ case 'unplace':placeRemove(v);break;
+ case 'skip':{
+  const skipped=state.excluded.includes(v);
+  setAction({kind:skipped?'restore':'exclude',id:v,label:skipped?'Kilde genåbnet':'Oplysning fravalgt',detail:src(v).ref},skipped?'Oplysningen er genåbnet.':'Kilden er bevaret.','kilder',v);break;
+ }
+ case 'note':freeNote(v);break;
+ case 'attempt':attemptForm(r);break;
+ case 'result':outcomeForm(r);break;
+ case 'demo':outcomeForm(r,0);break;
+ case 'demoOther':outcomeForm(r,Number(v));break;
+ case 'assess':assessForm(r);break;
+ case 'reviewOlder':assessForm(rel(v));break;
+ case 'copyProof':copyText(noteWithBasis(state,rel(v)));break;
+ case 'restoreEntry':{const item=JSON.parse(v);setAction({...placed(item.id,item.key),label:'Kilde genplaceret',detail:keyPath(item.key)},'Oplysningen er genplaceret.','afklar',r.id);break}
+ case 'restoreResult':{
+    const q=last(r);
+    setAction({...placed(q.sid,q.to),label:'Resultat genplaceret',detail:keyPath(q.to)},'Oplysningen er genplaceret.','afklar',r.id);break;
+ }
+ case 'retain':setAction({kind:'retain',id:r.id,label:'Plan fastholdt',detail:r.title},'Din plan er fastholdt.','afklar',r.id);break;
+ case 'reopen':show('Genåbn spørgsmålet',textBlock(r.question)+field('action','Hvad vil du gøre nu?','','Skriv den næste konkrete handling.','',3),'Genåbn',x=>setAction({kind:'reopen',id:r.id,action:x.action,label:'Spørgsmål genåbnet',detail:r.title},'Afklaringen er genåbnet.','afklar',r.id));break;
+ case 'copyAll':copyPreview(output(state));break;
+ case 'copyGroup':copyPreview(copyGroup(state,liveGroups().find(x=>x.key===v)));break;
+ case 'copyNow':copyText(selectedCopy);break;
+ case 'copyNote':if(noteWithBasis(state,rel(v)))copyText(latestNote(rel(v)).note);break;
+ case 'selecttext':$('copybox').focus();$('copybox').select();break;
+ case 'worktext':copyText(workText(state,r));break;
+ case 'plan':{
+   const t=planText(state);
+   if(t)copyText(t);else show('Ingen handlinger at kopiere','<p>Afsluttede spørgsmål og planer, som kræver din gennemgang, kommer ikke med.</p>');break;
+ }
+ }
+}
+document.querySelectorAll('[data-icon]').forEach(x=>x.innerHTML=ic(x.dataset.icon));
+document.addEventListener('click',e=>{
+ const item=e.target.closest('button[data-act]');
+ if(!item||item.disabled)return;
+ try{processAct(item.dataset.act,item.dataset.val||'')}catch(err){showError(err);console.error(err)}
+});
+document.addEventListener('change',e=>{if(e.target.id==='switchtask')go('afklar',e.target.value)});
+document.addEventListener('keydown',e=>{
+ if(modal.open||e.target.matches('input,textarea,select')||!(e.ctrlKey||e.metaKey))return;
+ if(e.key.toLowerCase()==='z'){e.preventDefault();processAct(e.shiftKey?'redo':'undo','')}
+});
+render();
+
+
+function proofLine(q,r=null){
+ if(!q?.used?.length)return '';
+ return `<details class="proof"><summary>Se grundlag · ${countBasis(state,q.used.map(u=>u.id))}</summary>
+ <div class="rows">${q.used.map(({id,keys})=>`<div>${cite(src(id))}<div class="proofmeta"><small>${esc(keys.map(keyName).join(' / '))}</small>${btn('Find kilden','source','LibraryBig','link',id)}</div></div>`).join('')}</div>
+ ${r&&noteWithBasis(state,r)?btn('Kopiér bemærkning med grundlag','copyProof','Copy','link',r.id):''}</details>`;
+}
+function weighPlan(r){
+ return `<div class="plan"><div><h2>Har du allerede et svar?</h2><p>Vælg de oplysninger, der belyser spørgsmålet. Skriv, hvad de viser, og tag så stilling til, om du vil følge op.</p>
+ <div class="actions">${btn('Sammenhold oplysninger','assess','Columns2','primary')}${btn('Planlæg en handling','editrel','CalendarPlus')}</div></div></div>`;
+}
+function languagePrompt(input,box){
+ const hint=wordingCue(input.value);
+ box.hidden=!hint;
+ box.textContent=hint?'Sprogtip · '+hint:'';
+}
+function shortHeading(s){
+ const item=original.sources.find(x=>s.id===x.id);
+ if(state.mode==='demo'&&item?.text===s.text)return ({s1:'Amina · Finder regningen',s2:'Amina · Mister overblikket',s3:'Amina · Hjælpen varierer',s4:'Søsteren · Betalte de to seneste'})[s.id];
+ return roles[s.type]+' · '+s.ref;
+}
+function firstChoice(st,r){
+ const old=latestNote(r),result=pending(r),ids=suggestedIds(st,r),idea=basisIdea(st,r,ids);
+ const note=old&&!result?old.note:idea.note;
+ return {ids,note,manual:!!(old&&!result),to:(result?last(r).to:old?.field)||[r.a,r.b].find(k=>category(k)==='A')||r.b,decision:'',next:result?idea.next:r.action,
+   editedNext:false,changed:false,full:!window.matchMedia('(max-width: 720px)').matches||!idea.note||!!old,more:false};
+}
+function assessForm(r,m=firstChoice(state,r)){
+ const old=latestNote(r),isResult=pending(r),q=last(r);
+ const pool=choicesFor(state,r);
+ const direct=s=>dest(s.id).some(p=>[r.a,r.b].includes(p.key));
+ const cmp=(a,b)=>Number(m.ids.includes(b.id))-Number(m.ids.includes(a.id))||Number(isResult&&q.sid===b.id)-Number(isResult&&q.sid===a.id);
+ const nearby=pool.filter(direct).sort(cmp),outside=pool.filter(s=>!direct(s)).sort(cmp);
+ const choice=s=>{
+   const keys=dest(s.id).map(p=>p.key).filter(key=>!direct(s)||[r.a,r.b].includes(key));
+   return `<div class="choiceRow ${s.type}"><label>
+    <input type="checkbox" class="basisCheck" value="${esc(s.id)}" ${m.ids.includes(s.id)?'checked':''} aria-label="${esc(shortHeading(s))}">
+    <span class="excerpt"><b>${esc(shortHeading(s))}${isResult&&q.sid===s.id?' · Ny':''}</b>
+    <span class="verbatim">${esc(s.text)}</span></span></label>
+    <div class="quoteFoot"><span>${esc(s.ref)}<br>${esc(keys.map(keyName).join(' / '))}</span>
+    <button class="link paste" type="button" aria-label="Indsæt fra ${esc(shortHeading(s))}" data-paste="${esc(s.id)}">${ic('TextQuote')}Indsæt</button></div></div>`;
+ };
+ const previous=isResult&&old?`<details class="past"><summary>Tidligere bemærkning</summary>${textBlock(old.note)}<button id="pasteOld" class="link" type="button">Føj til teksten</button></details>`:'';
+ const extra=outside.length?`<details class="moreSources" ${m.more||outside.some(s=>m.ids.includes(s.id))?'open':''}><summary>${outside.length===1?'Se også '+esc(keyName(dest(outside[0].id)[0].key)):'Andre felter · '+outside.length+' oplysninger'}<span id="extraCount"></span></summary>${outside.map(choice).join('')}</details>`:'';
+ const guide=state.mode==='demo'&&matchingCase(state,r)&&!old&&!isResult&&state.sources.length===4&&!staleRelation(state,r);
+ show(r.question,`<div class="compareGrid">
+ <div class="origin ${m.full?'':'brief'}" id="origin">
+ <div class="between"><h3>Vælg oplysninger</h3><button type="button" class="link" id="expandQuotes" aria-expanded="${m.full}">${m.full?'Vis kort':'Vis ordlyd'}</button></div>
+ <p class="instruction" id="choiceInstruction">${guide?'Prøv at fjerne fluebenet ved søsteren. Se, hvad du så kan skrive.':'Vælg det, du bygger på. Alle oplysninger bliver i sagen.'}</p>
+ <div class="choices">${nearby.map(choice).join('')}</div>${extra}
+ <details class="purposeDetail"><summary>Formål${state.wishes?' og borgerens ønske':''}</summary>${textBlock(state.purpose)}${state.wishes?textBlock(state.wishes,'blockquote'):''}</details>
+ </div>
+ <div class="interpret"><div class="line"><span class="connect">${ic('GitMerge')}</span><span id="countLabel" aria-live="polite"></span></div>
+ <div class="commentBox">
+ <div class="between"><label for="note">Din faglige bemærkning</label><small id="proposal"></small></div>
+ <textarea rows="7" required id="note" name="note" placeholder="Du fortæller, at … I den situation … Det er stadig uklart, om …" aria-describedby="cue">${esc(m.note)}</textarea>
+ <div id="changedChoice" class="subAlert" hidden></div>
+ <button type="button" id="resetNote" class="link" hidden>${ic('RotateCcw')}Brug skriveforslag</button>
+ <div id="wording" class="subAlert" hidden aria-live="polite"></div></div>
+ <div class="readingGuide"><span>${ic('ScanEye')}Se efter</span><p id="cue" aria-live="polite"></p></div>
+ ${previous}
+ <p class="smallprint" id="explainEdit"></p>
+ </div></div>`,'Vælg næste skridt',v=>{
+    recordBasis(state,r,m.ids);m.note=v.note;m.more=!!modal.querySelector('.moreSources')?.open;
+    decideForm(r,m);
+ },'1 af 2 · Sammenhold oplysninger');
+ modal.classList.add('comparison');
+ const area=$('note'),toggle=$('expandQuotes'),checks=[...modal.querySelectorAll('.basisCheck')];
+ toggle.onclick=()=>{
+   m.full=!m.full;$('origin').classList.toggle('brief',!m.full);
+   toggle.textContent=m.full?'Vis kort':'Vis ordlyd';toggle.setAttribute('aria-expanded',String(m.full));
+ };
+ const refresh=(change=false)=>{
+   const idea=basisIdea(state,r,m.ids),valid=nearby.some(s=>m.ids.includes(s.id));
+   if(change&&!m.manual){
+     area.value=idea.note;
+   }else if(change&&m.manual)m.changed=true;
+   if(change&&!m.editedNext&&isResult)m.next=idea.next;
+   m.note=area.value;
+   $('countLabel').textContent=countBasis(state,m.ids);
+   if(guide)$('choiceInstruction').textContent=m.manual?'Vælg det, du bygger på. Din egen tekst bliver stående.':m.ids.includes('s4')?'Prøv at fjerne fluebenet ved søsteren. Hvad ændrer sig i teksten?':'Vælg andre udsagn, og se, hvordan skriveforslaget ændrer sig.';
+   $('proposal').textContent=idea.note&&!m.manual?'Fiktivt forslag':'Du-form';
+   $('cue').textContent=idea.cue;
+   $('save').disabled=!valid;
+   const warnings=[];
+   if(!valid)warnings.push('Vælg mindst én oplysning fra et af de to forbundne felter.');
+   else if(m.changed)warnings.push('Dit valg har ændret sig. Tjek, at teksten stadig passer til de valgte oplysninger.');
+   else if(m.manual&&!isResult&&old&&(r.changedSince||old.after!==current(state,r)))warnings.push('Dit tidligere grundlag er ændret. Gennemgå teksten, før du bruger den igen.');
+   if(isResult&&valid&&!m.ids.includes(q.sid))warnings.push('Det nye resultat er ikke valgt som grundlag. Det bliver i udredningen.');
+   $('changedChoice').hidden=!warnings.length;
+   $('changedChoice').textContent=warnings.join(' ');
+   $('resetNote').hidden=!(idea.note&&m.manual&&idea.note!==area.value);
+   $('explainEdit').textContent=idea.note&&!m.manual?'Forslaget følger dine valg, indtil du selv skriver.':'Skriv til borgeren i du-form. Med »Indsæt« kan du hente en kildes ord, som du selv kan bearbejde.';
+   if($('extraCount')){
+    const num=outside.filter(s=>m.ids.includes(s.id)).length;
+    $('extraCount').textContent=num?num+' valgt':'';
+   }
+   for(const node of modal.querySelectorAll('[data-paste]'))node.hidden=!m.ids.includes(node.dataset.paste);
+   languagePrompt(area,$('wording'));
+ };
+ for(const cb of checks)cb.onchange=()=>{
+   m.ids=checks.filter(x=>x.checked).map(x=>x.value);refresh(true);
+ };
+ area.oninput=()=>{m.manual=true;refresh()};
+ $('resetNote').onclick=()=>{
+    const draft=basisIdea(state,r,m.ids).note;
+    if(!draft)return;
+    const before=area.value;area.value=draft;m.manual=m.changed=false;refresh();
+    let undo=$('restoreDraft');
+    if(!undo){undo=document.createElement('button');undo.type='button';undo.className='link';undo.id='restoreDraft';undo.textContent='Gendan min tekst';$('resetNote').after(undo)}
+    undo.onclick=()=>{area.value=before;m.manual=m.changed=true;undo.remove();refresh();area.focus()};
+ };
+ function append(value){
+   area.value=[area.value.trim(),value].filter(Boolean).join('\n\n');m.manual=true;refresh();
+   area.focus();area.setSelectionRange(area.value.length,area.value.length);area.scrollTop=area.scrollHeight;
+ }
+ for(const x of modal.querySelectorAll('[data-paste]'))x.onclick=()=>append(insertedText(src(x.dataset.paste)));
+ if($('pasteOld'))$('pasteOld').onclick=()=>append(old.note);
+ refresh();
+}
+function decideForm(r,m){
+ const planned=!pending(r)&&!!r.action,old=latestNote(r);
+ const idea=basisIdea(state,r,m.ids);
+ const ask=!pending(r)&&!m.manual&&idea.next&&idea.next!==m.next?idea.next:'';
+ const extra=ask?`<div class="conversation"><h4>${ic('MessagesSquare')}Du kan også spørge Amina</h4>${textBlock(ask.split('\n').at(-1))}<button type="button" class="link" id="useQuestion">Brug som næste handling</button></div>`:'';
+ const atEnd=idea.note&&!m.manual?'Dit udkast nævner stadig en usikkerhed. Har den betydning for formålet? Gå tilbage og skriv, hvorfor du har svar nok, hvis du vil afslutte.':'Tjek, at bemærkningen viser, hvorfor du har svar nok.';
+ show('Er spørgsmålet afklaret?',`<div class="decisionNote"><h3>${esc(r.question)}</h3>${textBlock(m.note)}<details class="proof"><summary>${countBasis(state,m.ids)}</summary><div class="rows">${m.ids.map(id=>cite(src(id))).join('')}</div></details></div>
+ ${selectInput('to','Hvor hører bemærkningen hjemme?',[[r.a,keyPath(r.a)],[r.b,keyPath(r.b)]],m.to,old?'Din nye tekst erstatter den tidligere bemærkning i udredningen. Du kan se begge i historikken.':'Teksten kommer med i udredningen under sagsbehandlers bemærkninger.')}
+ ${options('decision','Hvad vil du gøre nu?',[['more','Jeg vil følge op'],['end','Afslut spørgsmålet']],m.decision)}
+ <div id="nextWrap" hidden>${field('next','Næste handling',m.next,'Hvem vil du tale med, og hvad vil du afklare?','Handlingen står i din plan. Du kan rette den her.',3)}${extra}</div>
+ <div id="endWrap" class="blurb section" hidden>Du afslutter kun dette spørgsmål. ${planned?'Den tidligere plan udgår, uden at handlingen registreres som udført. ':''}${esc(atEnd)}</div>`,
+ 'Gem dit valg',v=>{
+   const closed=v.decision==='end';
+   setAction({kind:'consider',id:r.id,ids:m.ids.slice(),note:m.note,to:v.to,closed,next:v.next||'',label:closed?'Spørgsmål afsluttet':'Bemærkning og plan gemt',detail:r.title+' · '+countBasis(state,m.ids)},
+    closed?'Spørgsmålet er afsluttet.':'Bemærkning og handling gemt.','afklar',r.id);
+ },'2 af 2 · Beslut næste skridt','<button type="button" class="link backStep" id="backStep">'+ic('ArrowLeft')+'Tilbage</button>');
+ modal.classList.add('decision');
+ hookDecision();
+ const swap=$('useQuestion');
+ if(swap){
+   let prev;
+   swap.onclick=()=>{
+     if(prev===undefined){prev=$('next').value;$('next').value=ask;swap.textContent='Gendan min handling'}
+     else{$('next').value=prev;prev=undefined;swap.textContent='Brug som næste handling'}
+     m.editedNext=true;
+   };
+ }
+ $('next').oninput=()=>{m.editedNext=true};
+ $('backStep').onclick=()=>{
+   m.to=$('to').value;m.next=$('next').value;m.decision=$('form').querySelector('[name=decision]:checked')?.value||'';
+   assessForm(r,m);
+ };
+}
+</script>
+</body>
+</html>
